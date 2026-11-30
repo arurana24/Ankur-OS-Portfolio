@@ -51,8 +51,8 @@ export const PORTFOLIO_DATA = {
   horizon: {
     copy: {
       cue: 'Scroll to enter ↓',
-      skipLabel: 'Skip',
-      replayLabel: 'Replay Tour',
+      skipLabel: 'Explore the Portfolio',
+      replayLabel: 'Replay Gargantua',
       kicker: 'PEC Aerospace → Product',
       line1: 'Still obsessed with how things work.',
       line2Prefix: 'New launchpad:',
