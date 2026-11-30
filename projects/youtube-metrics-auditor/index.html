@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Performance Metrics Auditor | Ankur Dhatwalia</title>
+  <meta name="description" content="Case study: Streamlit-powered YouTube video campaign tracker and channel average metrics auditor built at Marqueting Ventures.">
+  <link rel="canonical" href="/projects/youtube-metrics-auditor/">
+
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/brand/favicon.svg">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../projects.css">
+  <link rel="stylesheet" href="../../glass.css">
+
+  <script>
+    try { var savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = savedTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    try { if (localStorage.getItem('glass') === 'on') document.documentElement.dataset.glass = 'on'; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/writing/" class="nav-link">Writing</a>
+    <a href="/projects/" class="nav-link is-active" aria-current="page">Projects</a>
+    <button class="nav-search" type="button" aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <main class="page pj">
+    <a class="pj-back" href="/projects/">&larr; All projects</a>
+
+    <header class="pj-app-head">
+      <span class="pj-icon pj-icon--lg" style="--pj-icon-bg: #ff2d2d; --pj-icon-ink: #ffffff; view-transition-name: pj-icon-yt" aria-hidden="true">YT</span>
+      <div class="pj-app-text">
+        <h1 style="view-transition-name: pj-name-yt">YouTube Metrics Auditor</h1>
+        <p class="pj-app-sub">Automated YouTube campaign link tracker &amp; channel benchmark auditor</p>
+        <p class="pj-app-meta">Jun 2026 &middot; Python &middot; Streamlit &middot; YouTube Data</p>
+        <div class="pj-app-actions">
+          <a class="pj-btn" href="https://youtube-scrapper-marqueting-ventures.streamlit.app" target="_blank" rel="noopener">Open App &#x2197;</a>
+          <a class="pj-btn pj-btn--soft" href="/projects/">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <dl class="pj-facts">
+      <div><dt>Modes</dt><dd class="pj-fact-value">2</dd><dd class="pj-fact-note">Video &amp; Channel</dd></div>
+      <div><dt>Input</dt><dd class="pj-fact-value">.xlsx</dd><dd class="pj-fact-note">Campaign sheet</dd></div>
+      <div><dt>Config</dt><dd class="pj-fact-value">Flexible</dd><dd class="pj-fact-note">Custom column</dd></div>
+      <div><dt>Focus</dt><dd class="pj-fact-value">ROI</dd><dd class="pj-fact-note">Views &amp; averages</dd></div>
+      <div><dt>Host</dt><dd class="pj-fact-value">Cloud</dd><dd class="pj-fact-note">Streamlit App</dd></div>
+      <div><dt>Year</dt><dd class="pj-fact-value">2026</dd><dd class="pj-fact-note">June</dd></div>
+    </dl>
+
+    <section class="pj-section">
+      <h2>Case Study Breakdown</h2>
+      <div class="pj-cols">
+        <div class="pj-prose">
+          <h3>Where it is helping</h3>
+          <p>Long-form YouTube integrations and Shorts campaigns require tracking both individual sponsored video links and a creator&rsquo;s baseline channel averages. This tool eliminates manual YouTube Studio / channel-tab checking for the strategy and partnerships team.</p>
+
+          <h3>What it is doing</h3>
+          <p>Built as a companion Streamlit app to the Instagram Matrix, it supports two focused modes:</p>
+          <ul>
+            <li><strong>Track Specific Campaign Video Links:</strong> Point it at any column name (e.g. <code>Video Link</code>) inside an uploaded <code>.xlsx</code> campaign tracker and pull live video metrics in bulk.</li>
+            <li><strong>Get Average Channel Metrics of YouTubers:</strong> Benchmark a creator&rsquo;s typical channel performance so partnerships aren&rsquo;t priced off a single viral outlier.</li>
+          </ul>
+
+          <h3>What it isn&rsquo;t doing</h3>
+          <p>It is <strong>not</strong> accessing private YouTube Studio revenue dashboards or scraping gated membership videos, and it doesn&rsquo;t lock teams into a rigid spreadsheet template &mdash; users simply type their existing column header name.</p>
+        </div>
+
+        <div class="pj-prose">
+          <h3>How it&rsquo;s making it beneficial</h3>
+          <p>Because column targets are configurable at runtime, account managers don&rsquo;t have to reformat client spreadsheets before running an audit. Upload the sheet, enter the column name, and get clean numbers.</p>
+
+          <h3>How it has made everything beneficial</h3>
+          <p>Together with the Instagram Matrix, Studio Control, and the main MV platform, it closed the loop across <strong>both short-form Reels and long-form YouTube</strong> &mdash; giving Marqueting Ventures fast, consistent, cross-platform reporting across 100+ brand partnerships.</p>
+
+          <div class="pj-note">
+            <div><strong>Zero-Friction UX</strong><span>Custom Column Targets</span></div>
+            <p>Letting operators type their own column header (<code>Video Link</code>) removed the #1 adoption friction with internal Excel tools: reformatting sheets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="spotlight" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="sl-panel">
+      <input type="search" class="sl-input" placeholder="Search the site&hellip;" aria-label="Search the site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <ul class="sl-results" role="listbox"></ul>
+      <p class="sl-hint" hidden>Press &#x2318;K or / to close</p>
+    </div>
+  </div>
+
+  <script type="module" src="../../hydrate.js?v=1"></script>
+  <script type="module" src="../../theme.js"></script>
+  <script type="module" src="../../look.js"></script>
+  <script type="module" src="../../spotlight.js"></script>
+  <script type="module" src="../../sound.js?v=3"></script>
+  <script defer src="../../music-persist.js?v=2"></script>
+  <script type="module" src="../../haptics.js"></script>
+</body>
+</html>

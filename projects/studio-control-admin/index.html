@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Control (Platform Core v6.4) | Ankur Dhatwalia</title>
+  <meta name="description" content="Case study: Internal Supabase-backed super-admin command center for managing campaigns, creator vetting, and brand leads at Marqueting Ventures.">
+  <link rel="canonical" href="/projects/studio-control-admin/">
+
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/brand/favicon.svg">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../projects.css">
+  <link rel="stylesheet" href="../../glass.css">
+
+  <script>
+    try { var savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = savedTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    try { if (localStorage.getItem('glass') === 'on') document.documentElement.dataset.glass = 'on'; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/writing/" class="nav-link">Writing</a>
+    <a href="/projects/" class="nav-link is-active" aria-current="page">Projects</a>
+    <button class="nav-search" type="button" aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <main class="page pj">
+    <a class="pj-back" href="/projects/">&larr; All projects</a>
+
+    <header class="pj-app-head">
+      <span class="pj-icon pj-icon--lg" style="--pj-icon-bg: #181a18; --pj-icon-ink: #9be8d8; view-transition-name: pj-icon-sc" aria-hidden="true">SC</span>
+      <div class="pj-app-text">
+        <h1 style="view-transition-name: pj-name-sc">Studio Control</h1>
+        <p class="pj-app-sub">Platform Core v6.4 &mdash; Real-time Supabase operations &amp; vetting desk</p>
+        <p class="pj-app-meta">May &ndash; Jun 2026 &middot; Admin Workspace &amp; Database Pipelines</p>
+        <div class="pj-app-actions">
+          <a class="pj-btn" href="/projects/instagram-metric-matrix/">Next: IG Metric Matrix &rarr;</a>
+          <a class="pj-btn pj-btn--soft" href="/projects/">Back to Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <dl class="pj-facts">
+      <div><dt>Version</dt><dd class="pj-fact-value">v6.4</dd><dd class="pj-fact-note">Platform Core</dd></div>
+      <div><dt>Backend</dt><dd class="pj-fact-value">Supabase</dd><dd class="pj-fact-note">Real-time sync</dd></div>
+      <div><dt>Modules</dt><dd class="pj-fact-value">6</dd><dd class="pj-fact-note">Admin views</dd></div>
+      <div><dt>Access</dt><dd class="pj-fact-value">RBAC</dd><dd class="pj-fact-note">Super Admin</dd></div>
+      <div><dt>Intake</dt><dd class="pj-fact-value">Live</dd><dd class="pj-fact-note">Creator queue</dd></div>
+      <div><dt>Year</dt><dd class="pj-fact-value">2026</dd><dd class="pj-fact-note">May &ndash; Jun</dd></div>
+    </dl>
+
+    <section class="pj-section">
+      <h2>Case Study Breakdown</h2>
+      <div class="pj-cols">
+        <div class="pj-prose">
+          <h3>Where it is helping</h3>
+          <p>Agency operations slow down when campaign briefs, creator applications, journal insights, and inbound brand leads live across WhatsApp threads, Google Forms, and separate sheets. <strong>Studio Control</strong> centralizes all internal workflows in one authenticated super-admin desk.</p>
+
+          <h3>What it is doing</h3>
+          <p>It connects to real-time <strong>Supabase</strong> database pipelines (Live Activity Stream Node) and surfaces six core modules: <em>Overview Dashboard</em>, <em>Manage Campaigns</em>, <em>Creator Lounge Desk</em>, <em>Journal Articles</em>, <em>Inbound Applications</em>, and <em>Platform Tools Engine</em> &mdash; including an Inbound Intake Queue for processing pending creator profiles.</p>
+
+          <h3>What it isn&rsquo;t doing</h3>
+          <p>It is <strong>not</strong> a raw social-media scraper or automated ad-bidding engine, and it doesn&rsquo;t expose unverified creator profiles onto the public website automatically. Every inbound profile passes through a manual validation loop before going live.</p>
+        </div>
+
+        <div class="pj-prose">
+          <h3>How it&rsquo;s making it beneficial</h3>
+          <p>The team gets instant visibility into Live Campaigns, Vetted Creators, Journal Insights, and New Brand Leads from one screen, eliminating status-check meetings and manual copy-pasting between intake forms and the public site.</p>
+
+          <h3>How it has made everything beneficial</h3>
+          <p>By linking the public <a href="/projects/marqueting-ventures-platform/">Marqueting Ventures platform</a> directly to a structured Supabase operations core, creator onboarding and campaign publishing became repeatable, auditable, and fast enough to scale past 3,000+ creators.</p>
+
+          <div class="pj-note">
+            <div><strong>Architecture Highlight</strong><span>Live Sync</span></div>
+            <p>A dedicated <code>Platform Tools Engine</code> tab bridges the operations desk directly to the automated Instagram and YouTube analytics scrapers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="spotlight" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="sl-panel">
+      <input type="search" class="sl-input" placeholder="Search the site&hellip;" aria-label="Search the site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <ul class="sl-results" role="listbox"></ul>
+      <p class="sl-hint" hidden>Press &#x2318;K or / to close</p>
+    </div>
+  </div>
+
+  <script type="module" src="../../hydrate.js?v=1"></script>
+  <script type="module" src="../../theme.js"></script>
+  <script type="module" src="../../look.js"></script>
+  <script type="module" src="../../spotlight.js"></script>
+  <script type="module" src="../../sound.js?v=3"></script>
+  <script defer src="../../music-persist.js?v=2"></script>
+  <script type="module" src="../../haptics.js"></script>
+</body>
+</html>

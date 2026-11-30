@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- Minimal bold YouTube play emblem + equalizer trend bars (no screenshot) -->
+  <rect x="70" y="24" width="260" height="212" rx="28" fill="rgba(125,140,175,0.14)"/>
+  <!-- Play pill -->
+  <rect x="104" y="64" width="112" height="78" rx="22" fill="#ff2d2d"/>
+  <polygon points="150,86 180,103 150,120" fill="#ffffff"/>
+  <!-- Minimal equalizer / channel benchmark bars -->
+  <rect x="234" y="114" width="16" height="52" rx="8" fill="#5b6782"/>
+  <rect x="258" y="88" width="16" height="78" rx="8" fill="#79e2d2"/>
+  <rect x="282" y="72" width="16" height="94" rx="8" fill="#ff4d4d"/>
+  <!-- Smooth wave / trend line at bottom -->
+  <path d="M106 186 C140 168, 174 202, 210 180 C244 160, 272 184, 298 164" stroke="#79e2d2" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" fill="none">
+  <!-- Minimalist two-sided ecosystem graphic (Creators <-> Brands, zero screenshot) -->
+  <rect x="24" y="20" width="512" height="300" rx="34" fill="rgba(13,42,37,0.10)"/>
+  <!-- Left node: Creators -->
+  <circle cx="164" cy="170" r="76" fill="#0d2a25"/>
+  <circle cx="164" cy="170" r="52" stroke="#79e2d2" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="164" cy="154" r="18" fill="#79e2d2"/>
+  <path d="M134 198 C134 180, 194 180, 194 198" stroke="#79e2d2" stroke-width="5" stroke-linecap="round"/>
+  <!-- Connecting bridge arcs -->
+  <path d="M236 146 C268 120, 292 120, 324 146" stroke="#0d2a25" stroke-width="4" stroke-linecap="round"/>
+  <path d="M236 194 C268 220, 292 220, 324 194" stroke="#0d2a25" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="280" cy="170" r="16" fill="#ffffff" stroke="#0d2a25" stroke-width="3.5"/>
+  <path d="M274 164 L286 176 M286 164 L274 176" stroke="#0d2a25" stroke-width="3" stroke-linecap="round"/>
+  <!-- Right node: Brands -->
+  <circle cx="396" cy="170" r="76" fill="#1b433c"/>
+  <rect x="364" y="138" width="64" height="64" rx="16" fill="#79e2d2"/>
+  <polygon points="396,152 414,170 396,188 378,170" fill="#0d2a25"/>
+</svg>

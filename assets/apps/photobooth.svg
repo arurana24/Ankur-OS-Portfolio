@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#991b1b"/>
+      <stop offset=".25" stop-color="#dc2626"/>
+      <stop offset=".5" stop-color="#ef4444"/>
+      <stop offset=".75" stop-color="#b91c1c"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="flash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#curtain)"/>
+  <path d="M18 0v120M42 0v120M66 0v120M90 0v120" stroke="#7f1d1d" stroke-opacity=".35" stroke-width="4"/>
+  <g transform="translate(24 22) rotate(-7 36 38)">
+    <rect x="0" y="0" width="66" height="76" rx="7" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>
+    <rect x="7" y="7" width="52" height="48" rx="3" fill="url(#flash)"/>
+    <circle cx="33" cy="25" r="9" fill="#0f172a"/>
+    <path d="M18 52c2-9 9-14 15-14s13 5 15 14z" fill="#0f172a"/>
+  </g>
+  <circle cx="88" cy="30" r="10" fill="#fff" opacity=".9"/>
+  <circle cx="88" cy="30" r="6" fill="#0ea5e9"/>
+</svg>

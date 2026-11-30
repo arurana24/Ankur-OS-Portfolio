@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbital Intelligence | Ankur Dhatwalia</title>
+  <meta name="description" content="Case study: Satellite mission design running an unmodified Python (NumPy/SciPy) physics engine inside your browser via Pyodide Web Workers and Plotly.js.">
+  <link rel="canonical" href="/projects/orbital-intelligence/">
+
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/brand/favicon.svg">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../projects.css">
+  <link rel="stylesheet" href="../../glass.css">
+
+  <script>
+    try { var savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = savedTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    try { if (localStorage.getItem('glass') === 'on') document.documentElement.dataset.glass = 'on'; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/writing/" class="nav-link">Writing</a>
+    <a href="/projects/" class="nav-link is-active" aria-current="page">Projects</a>
+    <button class="nav-search" type="button" aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <main class="page pj">
+    <a class="pj-back" href="/projects/">&larr; All projects</a>
+
+    <header class="pj-app-head">
+      <span class="pj-icon pj-icon--lg" style="--pj-icon-bg: #0b142c; --pj-icon-ink: #ffffff; view-transition-name: pj-icon-oi" aria-hidden="true"><img src="../../assets/projects/oi-icon.svg" alt=""></span>
+      <div class="pj-app-text">
+        <h1 style="view-transition-name: pj-name-oi">Orbital Intelligence</h1>
+        <p class="pj-app-sub">Launch it. Orbit it. Understand it. &mdash; Browser-native satellite mission design powered by Python &amp; Pyodide</p>
+        <p class="pj-app-meta">Aerospace &amp; Simulation &middot; NumPy / SciPy &middot; Pyodide Web Worker &middot; Plotly.js &middot; Netlify</p>
+        <div class="pj-app-actions">
+          <a class="pj-btn" href="https://satellite-orbital-intelligence.netlify.app/" target="_blank" rel="noopener">Launch Live App &#x2197;</a>
+          <a class="pj-btn pj-btn--soft" href="/writing/orbital-intelligence-browser-physics/">Read Case Study</a>
+          <a class="pj-btn pj-btn--soft" href="/projects/marqueting-ventures-platform/">Next: Marqueting Ventures &rarr;</a>
+        </div>
+      </div>
+    </header>
+
+    <dl class="pj-facts">
+      <div><dt>Runtime</dt><dd class="pj-fact-value">Pyodide</dd><dd class="pj-fact-note">Browser Worker</dd></div>
+      <div><dt>Physics</dt><dd class="pj-fact-value">2-Body + J2</dd><dd class="pj-fact-note">RK4 / DOP853</dd></div>
+      <div><dt>Bundle</dt><dd class="pj-fact-value">1.7 MB</dd><dd class="pj-fact-note">Static on Netlify</dd></div>
+      <div><dt>Tests</dt><dd class="pj-fact-value">87 + 4</dd><dd class="pj-fact-note">pytest &amp; Playwright</dd></div>
+      <div><dt>Offline</dt><dd class="pj-fact-value">SW Cache</dd><dd class="pj-fact-note">Works Wi-Fi off</dd></div>
+      <div><dt>Accuracy</dt><dd class="pj-fact-value">&lt;1e-4 km</dd><dd class="pj-fact-note">Kepler vs DOP853</dd></div>
+    </dl>
+
+    <section class="pj-section">
+      <h2>How It Fits Together</h2>
+      <div class="pj-cols">
+        <div class="pj-prose">
+          <h3>End-to-end mission pipeline</h3>
+          <p><strong>Orbital Intelligence</strong> runs the complete mission sequence in the visitor&rsquo;s browser: <em>Launch site &rarr; 3-DOF ascent &rarr; orbit insertion &rarr; propagation (two-body + J2) &rarr; ground track &rarr; passes &amp; coverage &rarr; explainable rule-based feasibility verdict</em>.</p>
+
+          <h3>Four focused pages</h3>
+          <ul>
+            <li><strong>Mission Setup:</strong> Orbit presets, perigee/apogee or <code>a/e</code>, true or mean anomaly, ground targets, sensor swath, coverage region, and optional launch vehicle &amp; site configuration.</li>
+            <li><strong>Launch &amp; Orbit:</strong> Ascent telemetry, flight events, analytical &Delta;v budget, launch verdicts, 3-D ECI/ECEF orbit, ground-track map with time slider, and pass tables.</li>
+            <li><strong>Analyse &amp; Compare:</strong> J2 vs two-body separation, RAAN/inclination drift vs analytical equations, revisit stats, numerical validation, and Expert parameter sweeps.</li>
+            <li><strong>Export:</strong> Reloadable mission + results JSON, ephemeris CSV, PDF (jsPDF), and Markdown reports.</li>
+          </ul>
+
+          <h3>What makes the architecture clean</h3>
+          <p>The physics core (<code>orbital_intelligence/</code>) contains zero UI code and computes strictly in SI/km-s-rad-kg units. A thin JSON boundary (<code>oi_bridge/</code>) executes inside a dedicated <strong>Pyodide 314.0.8 Web Worker</strong>, returning Plotly JSON directly to the Vite frontend so the exact same Python engine runs identically locally and in production on Netlify.</p>
+        </div>
+
+        <div class="pj-prose">
+          <h3>Why it is better than typical student/web simulators</h3>
+          <ul>
+            <li><strong>Zero-server real physics:</strong> Instead of re-implementing simplified JS approximations or paying for a Python backend, the unmodified NumPy/SciPy engine runs locally in the user&rsquo;s browser (~0.5 s demo run once loaded) and even works <strong>offline</strong> via Service Worker caching.</li>
+            <li><strong>Measured numerical proof, not guesses:</strong> Verified by <strong>87 pytest checks</strong> and <strong>4 Playwright E2E tests</strong> (including real <code>Plotly.validate</code> schema checks, offline reload, and negative-control tests) — Kepler vs DOP853 agrees within <code>&lt; 1e-4 km</code>, energy/h drift stays near <code>1e-10</code>, and J2 node drift matches closed form within <code>2%</code>.</li>
+            <li><strong>Third-eye defect fixes that changed real answers:</strong>
+              <ul>
+                <li><em>Chunked grid coverage (D2):</em> Stopped silently dropping time samples on fine grids, correcting demo coverage from <strong>37.6%</strong> to the true <strong>55.0%</strong>.</li>
+                <li><em>Dual launch azimuth branches (D3):</em> Prevented Sriharikota SSO from routing north over land &mdash; auto-picks the range-safe southern corridor (<code>199.79&deg;</code>, <code>97.80&deg;</code> inclination) and flags dog-leg requirements.</li>
+                <li><em>Parabolic peak pass interpolation (D4):</em> Fixed overhead <code>90&deg;</code> passes being clipped to <code>78.5&deg;</code> between time steps (now <code>&gt; 89.5&deg;</code> at 30 s and 120 s).</li>
+              </ul>
+            </li>
+            <li><strong>Explainable &amp; honest by design:</strong> Every metric card has an <strong>Explain</strong> drawer (definition, formula, engine function, and limits), a <strong>Beginner / Expert</strong> toggle, and documented boundaries (two-body + J2, GMST rotation, 3-DOF ascent).</li>
+          </ul>
+
+          <div class="pj-note">
+            <div><strong>Live Deployment</strong><span>Netlify Static</span></div>
+            <p>Deployed at <a href="https://satellite-orbital-intelligence.netlify.app/" target="_blank" rel="noopener">satellite-orbital-intelligence.netlify.app</a> &mdash; ~1.7 MB gzipped site with pinned Pyodide/NumPy/SciPy cached on first visit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="spotlight" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="sl-panel">
+      <input type="search" class="sl-input" placeholder="Search the site&hellip;" aria-label="Search the site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <ul class="sl-results" role="listbox"></ul>
+      <p class="sl-hint" hidden>Press &#x2318;K or / to close</p>
+    </div>
+  </div>
+
+  <script type="module" src="../../hydrate.js?v=1"></script>
+  <script type="module" src="../../theme.js"></script>
+  <script type="module" src="../../look.js"></script>
+  <script type="module" src="../../spotlight.js"></script>
+  <script type="module" src="../../sound.js?v=3"></script>
+  <script defer src="../../music-persist.js?v=2"></script>
+  <script type="module" src="../../haptics.js"></script>
+</body>
+</html>

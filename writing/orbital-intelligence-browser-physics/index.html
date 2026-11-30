@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbital Intelligence: Running Real Python Physics in the Browser | Ankur Dhatwalia</title>
+  <meta name="description" content="Case study: How Orbital Intelligence runs an unmodified NumPy/SciPy satellite mission engine inside a Pyodide Web Worker, verified by 87 pytest and 4 Playwright tests.">
+  <link rel="canonical" href="/writing/orbital-intelligence-browser-physics/">
+
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/brand/favicon.svg">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../writing.css">
+  <link rel="stylesheet" href="../../glass.css">
+
+  <script>
+    try { var savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = savedTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    try { if (localStorage.getItem('glass') === 'on') document.documentElement.dataset.glass = 'on'; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/writing/" class="nav-link is-active" aria-current="page">Writing</a>
+    <a href="/projects/" class="nav-link">Projects</a>
+    <button class="nav-search" type="button" aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <main class="page">
+    <article>
+      <div class="wr-top">
+        <header class="tile wr-head">
+          <a class="wr-back" href="/writing/">&larr; All writing</a>
+          <p class="label">Product &amp; Aerospace &middot; Live on Netlify</p>
+          <h1 class="wr-h1">Orbital Intelligence: Running Real Python Physics in the Browser</h1>
+          <p class="wr-summary">Launch it. Orbit it. Understand it. How a zero-server Pyodide Web Worker runs an unmodified NumPy/SciPy satellite mission engine with 87 pytest checks, offline caching, and explainable verdicts.</p>
+          <div class="wr-byline">
+            <img src="../../assets/avatar/photo.jpg?v=3" alt="Ankur Dhatwalia" width="40" height="40">
+            <div>
+              <strong><a href="/about/">Ankur Dhatwalia</a></strong>
+              <time datetime="2026-11-18">18 November 2026 &middot; 6 min read</time>
+            </div>
+          </div>
+        </header>
+        <div class="wr-cover">
+          <img src="../../assets/writing/case-orbital.jpg" alt="Satellite in low Earth orbit above Earth's blue horizon" width="1000" height="667">
+        </div>
+      </div>
+
+      <div class="wr-body">
+        <aside class="wr-aside" aria-label="Article details">
+          <p class="label">Topics</p>
+          <div class="wr-tags">
+            <span class="wr-chip">Product</span>
+            <span class="wr-chip">Aerospace</span>
+            <span class="wr-chip">Pyodide</span>
+          </div>
+          <hr>
+          <p class="label">Live App</p>
+          <div class="wr-share">
+            <a class="wr-chip" href="https://satellite-orbital-intelligence.netlify.app/" target="_blank" rel="noopener">Open Netlify App &#x2197;</a>
+            <a class="wr-chip" href="/projects/orbital-intelligence/">Project Overview</a>
+          </div>
+          <hr>
+          <p class="label">Share</p>
+          <div class="wr-share">
+            <button type="button" class="wr-copy"><span>Copy link</span></button>
+            <a class="wr-chip" href="https://x.com/intent/tweet?text=Orbital%20Intelligence%20Case%20Study%20by%20%40ankurdhatwaliaa" target="_blank" rel="noopener">Post on X</a>
+          </div>
+        </aside>
+
+        <div class="wr-prose">
+          <p>Most browser-based orbit visualizers either rewrite simplified two-body math in JavaScript or punt the real math to a paid Python server. <strong>Orbital Intelligence</strong> (<a href="https://satellite-orbital-intelligence.netlify.app/" target="_blank" rel="noopener">satellite-orbital-intelligence.netlify.app</a>) takes a third path: it runs the <strong>exact, unmodified Python (NumPy/SciPy) physics engine</strong> directly inside the visitor&rsquo;s browser via <strong>Pyodide</strong> in a Web Worker, deploying as a 1.7 MB static site on Netlify.</p>
+
+          <blockquote>Launch site &rarr; 3-DOF ascent &rarr; orbit insertion &rarr; propagation (two-body + J2) &rarr; ground track &rarr; passes &amp; coverage &rarr; explainable feasibility verdict.</blockquote>
+
+          <h2>01 &middot; Why This Architecture Is Better</h2>
+          <ul>
+            <li><strong>Single source of truth:</strong> <code>orbital_intelligence/</code> has zero UI code and runs strictly in km, km/s, s, rad, and kg. A thin JSON bridge (<code>oi_bridge/</code>) exposes <code>run_mission()</code>, <code>analyse()</code>, and <code>figure()</code> so native Python tests and the live browser UI execute the identical code path.</li>
+            <li><strong>Zero backend, works offline:</strong> Pyodide + NumPy + SciPy (~25 MB) download once from jsDelivr and are cached alongside the self-hosted <code>world_110m.json</code> map by <code>sw.js</code>. After the first visit, the entire mission simulator runs even with Wi-Fi turned off.</li>
+            <li><strong>Explainable by default:</strong> Every metric card and table column ships with an <strong>Explain</strong> panel showing what it means, the underlying formula, the exact Python function, and its physical limits, paired with a <strong>Beginner / Expert</strong> mode toggle.</li>
+          </ul>
+
+          <h2>02 &middot; Third-Eye Defect Fixes That Changed Real Numbers</h2>
+          <p>Instead of trusting stubbed UI tests, every figure and physics invariant was audited against real <code>plotly</code> / <code>Plotly.validate</code> and numerical baselines:</p>
+          <ul>
+            <li><strong>Chunked grid coverage (D2):</strong> Fine coverage grids previously dropped time samples silently. Chunking by grid cells lifted the demo region coverage at 0.5&deg; from <strong>37.6%</strong> to the true <strong>55.0%</strong>, matching an un-chunked brute-force reference.</li>
+            <li><strong>Dual launch azimuth branches (D3):</strong> A Sriharikota Sun-Synchronous Orbit previously routed north over India. Supporting both branches and auto-selecting the corridor-safe southern branch (<code>199.79&deg;</code> azimuth, <code>97.80&deg;</code> inclination) fixes the trajectory and flags dog-leg requirements.</li>
+            <li><strong>Parabolic peak pass elevation (D4):</strong> Discrete time steps clipped true <code>90&deg;</code> overhead passes to <code>78.5&deg;</code>. Fitting a parabola to range&sup2; between samples recovers <code>&gt; 89.5&deg;</code> at both 30 s and 120 s steps.</li>
+          </ul>
+
+          <h2>03 &middot; Measured Verification &amp; Honest Limits</h2>
+          <p>The test suite stands at <strong>87 passing pytest checks</strong> and <strong>4 passing Playwright E2E browser tests</strong> (demo end-to-end, Sriharikota SSO range check, invalid input handling, and offline Wi-Fi-off reload). Kepler vs DOP853 agrees within <code>&lt; 1e-4 km</code>, RK4 order measures ~4, energy/h drift stays near <code>1e-10</code>, and J2 node drift matches closed form within <code>2%</code>. Equally important, the README documents every deliberate approximation &mdash; two-body + J2 gravity, GMST Earth rotation, 3-DOF point-mass ascent, and illustrative range corridors &mdash; so nobody mistakes design-level mission planning for flight-certified telemetry.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="spotlight" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="sl-panel">
+      <input type="search" class="sl-input" placeholder="Search the site&hellip;" aria-label="Search the site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <ul class="sl-results" role="listbox"></ul>
+      <p class="sl-hint" hidden>Press &#x2318;K or / to close</p>
+    </div>
+  </div>
+
+  <script type="module" src="../../hydrate.js?v=1"></script>
+  <script type="module" src="../../theme.js"></script>
+  <script type="module" src="../../look.js"></script>
+  <script type="module" src="../../spotlight.js"></script>
+  <script type="module" src="../../sound.js?v=3"></script>
+  <script defer src="../../music-persist.js?v=2"></script>
+  <script type="module" src="../../writing.js"></script>
+  <script type="module" src="../../haptics.js"></script>
+</body>
+</html>

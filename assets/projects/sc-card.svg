@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <!-- Minimal architectural control-center graphic (no screenshot text) -->
+  <rect x="64" y="24" width="272" height="212" rx="28" fill="rgba(24,26,24,0.08)"/>
+  <rect x="88" y="48" width="224" height="164" rx="20" fill="#181a18"/>
+  <!-- Minimalist geometric nodes & live sync ring -->
+  <circle cx="152" cy="112" r="28" fill="#232926" stroke="#79e2d2" stroke-width="3"/>
+  <circle cx="152" cy="112" r="10" fill="#79e2d2"/>
+  <line x1="180" y1="112" x2="226" y2="92" stroke="#48635c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="180" y1="112" x2="226" y2="138" stroke="#48635c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="242" cy="88" r="16" fill="#232926" stroke="#9be8d8" stroke-width="2.5"/>
+  <circle cx="242" cy="88" r="5" fill="#22c55e"/>
+  <circle cx="242" cy="142" r="16" fill="#232926" stroke="#9be8d8" stroke-width="2.5"/>
+  <circle cx="242" cy="142" r="5" fill="#9be8d8"/>
+  <!-- Bottom minimal progress pill -->
+  <rect x="116" y="176" width="168" height="10" rx="5" fill="#262d2a"/>
+  <rect x="116" y="176" width="112" height="10" rx="5" fill="#79e2d2"/>
+</svg>
