@@ -68,7 +68,7 @@ function loadGhConfig() {
   const defaults = {
     expectedLogin: 'arurana24',
     owner: 'arurana24',
-    repo: 'sam-dickie-site',
+    repo: 'your-repo-name',
     branch: 'main',
     path: 'data.js',
     commitMessage: 'chore: update portfolio content via /arurana24',
@@ -342,7 +342,7 @@ function applyAuthView() {
 function populateGateFields() {
   if (gateUser) gateUser.value = ghCfg.expectedLogin || 'arurana24';
   if (gateOwner) gateOwner.value = ghCfg.owner || 'arurana24';
-  if (gateRepo) gateRepo.value = ghCfg.repo || 'sam-dickie-site';
+  if (gateRepo) gateRepo.value = ghCfg.repo || 'your-repo-name';
   if (gateBranch) gateBranch.value = ghCfg.branch || 'main';
   if (gatePath) gatePath.value = ghCfg.path || 'data.js';
   if (gateRemember) gateRemember.value = ghCfg.rememberMode || 'session';
@@ -455,9 +455,9 @@ function renderGitHubTab() {
 
       <div class="ad-grid-2">
         <div class="ad-field"><label>GitHub Owner / Username</label><input type="text" id="gh-owner" value="${escapeHtml(ghCfg.owner)}" placeholder="arurana24"></div>
-        <div class="ad-field"><label>Repository Name</label><input type="text" id="gh-repo" value="${escapeHtml(ghCfg.repo)}" placeholder="sam-dickie-site"></div>
+        <div class="ad-field"><label>Repository Name</label><input type="text" id="gh-repo" value="${escapeHtml(ghCfg.repo)}" placeholder="your-repo-name"></div>
         <div class="ad-field"><label>Branch</label><input type="text" id="gh-branch" value="${escapeHtml(ghCfg.branch)}" placeholder="main"></div>
-        <div class="ad-field"><label>Path to data.js in Repo</label><input type="text" id="gh-path" value="${escapeHtml(ghCfg.path)}" placeholder="data.js or sam-dickie-site/data.js"></div>
+        <div class="ad-field"><label>Path to data.js in Repo</label><input type="text" id="gh-path" value="${escapeHtml(ghCfg.path)}" placeholder="data.js"></div>
       </div>
 
       <div class="ad-grid-2">
