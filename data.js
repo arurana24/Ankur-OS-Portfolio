@@ -24,7 +24,7 @@ export const PORTFOLIO_DATA = {
     ],
     homeControls: {
       editLabel: 'Edit layout',
-      replayLabel: 'Replay Tour',
+      replayLabel: 'Replay Gargantua',
       resetLabel: 'Reset board',
       doneLabel: 'Done'
     },
