@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ankur Dhatwalia | Product &amp; Strategy</title>
+  <meta name="description" content="Ankur Dhatwalia — Aerospace Engineering at PEC, brand strategy at McCann Worldgroup, and product at Marqueting Ventures. Based in Chandigarh, India.">
+  <link rel="canonical" href="/">
+
+  <!-- Social sharing preview -->
+  <meta property="og:site_name" content="Ankur Dhatwalia">
+  <meta property="og:title" content="Ankur Dhatwalia | Product &amp; Strategy">
+  <meta property="og:description" content="A mind that rarely sits still. Aerospace Engineering at PEC, strategy at McCann, and product at Marqueting Ventures.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/">
+  <meta property="og:image" content="assets/og/site.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ankur Dhatwalia homepage">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "/#website",
+      "url": "/",
+      "name": "Ankur Dhatwalia",
+      "inLanguage": "en",
+      "author": {
+        "@id": "/#ankur"
+      },
+      "publisher": {
+        "@id": "/#ankur"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "/#ankur",
+      "name": "Ankur Dhatwalia",
+      "url": "/",
+      "image": "assets/avatar/photo.jpg?v=3",
+      "email": "dhatwaliaankur5@gmail.com",
+      "description": "Aerospace Engineering student at Punjab Engineering College (2028), strategist, and product enthusiast based in Chandigarh, India. Previously Strategy & Planning Intern at McCann Worldgroup and Brand Consultant - Product Intern at Marqueting Ventures.",
+      "jobTitle": "Product & Strategy",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Punjab Engineering College"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Chandigarh, India"
+      },
+      "knowsAbout": [
+        "Product thinking",
+        "Product strategy",
+        "Market research",
+        "Brand strategy",
+        "Python",
+        "Power BI",
+        "LangChain",
+        "LangGraph",
+        "Aerospace Engineering"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/ankur-dhatwalia/",
+        "https://x.com/ankurdhatwaliaa",
+        "https://ankur-dhatwalia.notion.site/",
+        "https://github.com/arurana24/"
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/favicon.svg">
+
+  <!-- Font: Inter (self-hosted in assets/fonts/) -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="home.css?v=30">
+  <link rel="stylesheet" href="freeform.css?v=2">
+  <link rel="stylesheet" href="memoji.css">
+  <link rel="stylesheet" href="glass.css?v=2">
+  <link rel="stylesheet" href="horizon-intro.css?v=16">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- Light/dark: apply the saved choice before the page is drawn -->
+  <script>
+    try { var savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = savedTheme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    // Liquid Glass, if the visitor turned it on
+    try { if (localStorage.getItem('glass') === 'on') document.documentElement.dataset.glass = 'on'; } catch (e) {}
+  </script>
+
+  <!-- Instant Horizon entrance gate (prevents homepage flash before Three.js loads) -->
+  <style>
+    html.hz-active, html.hz-active body { background: #030305 !important; }
+    html.hz-active .hz-stage { display: block !important; }
+    html.hz-active .hz-runway { display: block !important; }
+    html.hz-active body > .page,
+    html.hz-active body > .nav,
+    html.hz-active body > .theme-toggle,
+    html.hz-active body > .hz-rewind { opacity: 0; pointer-events: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var forceTour = /[?&]tour=1\b/.test(location.search);
+        if (forceTour) { try { sessionStorage.removeItem('hz_done'); } catch (e) {} }
+        var skip = !forceTour && (sessionStorage.getItem('hz_done') === '1' ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          navigator.webdriver || location.hash ||
+          /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent) ||
+          document.referrer.indexOf(location.origin + '/') === 0);
+        if (!skip) document.documentElement.classList.add('hz-active');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Arrival animation -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var skip = matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          navigator.webdriver || location.hash ||
+          /bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent) ||
+          document.referrer.indexOf(location.origin + '/') === 0;
+        var asked = /[?&]arrive\b/.test(location.search);
+        if (!root.classList.contains('intro-on') && !root.classList.contains('hz-active') && (asked || !skip)) root.classList.add('arrive');
+        addEventListener('pagereveal', function (e) { if (e.viewTransition) root.classList.remove('arrive'); });
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Gargantua Black Hole Entrance (scrolls smoothly into the Homepage) -->
+  <div class="hz-runway" id="hz-runway" hidden aria-hidden="true"></div>
+  <div class="hz-stage" id="hz-stage" hidden aria-hidden="true">
+    <canvas class="hz-canvas" id="hz-canvas"></canvas>
+    <div class="hz-debris" id="hz-debris"></div>
+    <canvas class="hz-sparks" id="hz-sparks"></canvas>
+    <button class="hz-skip" id="hz-skip" type="button">Skip</button>
+    <div class="hz-cue" id="hz-cue">Scroll to enter &darr;</div>
+    <div class="hz-msg" id="hz-msg">
+      <span class="hz-msg-kicker">PEC Aerospace &rarr; Product</span>
+      <div class="hz-msg-title">
+        <span class="hz-msg-line1">Still obsessed with how things work.</span>
+        <span class="hz-msg-line2">New launchpad: <strong class="hz-msg-product">building products</strong>.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating pill navigation -->
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="nav-link is-active" aria-current="page">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/writing/" class="nav-link">Writing</a>
+    <a href="/projects/" class="nav-link">Projects</a>
+    <button class="nav-search" type="button" aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  </nav>
+
+  <!-- Light/dark switch -->
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- Rewind to Horizon entrance (mirrors the top-left Day/Night circle) -->
+  <button class="hz-rewind" id="hz-rewind" type="button" aria-label="Replay Tour" title="Replay Tour">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+      <path class="hz-rewind-hand" d="M12 7v5l3 2"/>
+    </svg>
+  </button>
+
+  <main class="page">
+    <!-- The bento grid: every direct child is one tile -->
+    <div class="grid">
+
+      <!-- 1. Intro (big 2×2 tile) -->
+      <section class="tile tile--intro">
+        <h1 class="intro-title">
+          <span class="intro-line">Ankur <span class="muted">is currently</span></span>
+          <span class="intro-line muted">obsessed over</span>
+          <span class="intro-line">product strategy</span>
+        </h1>
+        <div class="intro-body">
+          <p>Welcome to my digital playground. I&rsquo;m studying Aerospace Engineering at PEC, which means pretending to understand rockets while actually obsessing over product and strategy &mdash; how things are built, why people buy them, and how to make them less annoying.</p>
+          <p>Everything here is built to play with: explore my <a href="/projects/">projects</a>, <a href="/writing/">writing</a>, and <a href="https://ankur-dhatwalia.notion.site/" target="_blank" rel="noopener">Notion workspace</a>, or drag and rebuild my career board.</p>
+          <p>I put together this bento grid of Apple-style widgets to share my <a href="/writing/">case studies</a>, <a href="/projects/">product builds</a>, and things I'm exploring &mdash; welcome to the chaos.</p>
+        </div>
+        <button type="button" class="intro-thought" aria-label="Cycle a thought from Ankur">
+          <span class="intro-thought-text">What makes a product worth using? &mdash; tap for another</span>
+        </button>
+      </section>
+
+      <!-- 2. Portrait with Memoji -->
+      <div class="tile tile--avatar" data-look="pixel">
+        <img src="assets/avatar/pixel.jpg" alt="Pixel-art portrait of Ankur" class="avatar-pixel">
+        <img src="assets/avatar/photo.jpg?v=3" alt="" class="avatar-photo">
+        <img src="assets/avatar/memoji.jpg?v=4" alt="" class="avatar-memoji" loading="lazy" decoding="async">
+        <div class="siri-shimmer" aria-hidden="true"></div>
+        <div class="siri-glow" aria-hidden="true"><span class="siri-haze"></span></div>
+        <div class="siri-bar" aria-hidden="true">
+          <span class="siri-field"><span class="siri-text"></span><span class="siri-caret"></span><span class="siri-placeholder">Ask Siri&hellip;</span></span>
+          <span class="siri-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <button class="siri-button" type="button" aria-pressed="false" aria-label="Ask Siri to turn Ankur into a Memoji">
+          <!-- Siri-style logo -->
+          <svg class="siri-orb" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="siri-ball" cx="50%" cy="42%" r="60%">
+                <stop offset="0" stop-color="#23264a"/><stop offset=".65" stop-color="#0c0d1c"/><stop offset="1" stop-color="#020207"/>
+              </radialGradient>
+              <linearGradient id="siri-pink" x1="0" x2="1"><stop offset="0" stop-color="#ff2d8e" stop-opacity="0"/><stop offset=".5" stop-color="#ff4fa8"/><stop offset="1" stop-color="#ff2d8e" stop-opacity="0"/></linearGradient>
+              <linearGradient id="siri-blue" x1="0" x2="1"><stop offset="0" stop-color="#1fb5ff" stop-opacity="0"/><stop offset=".5" stop-color="#37c8ff"/><stop offset="1" stop-color="#3d6bff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="siri-green" x1="0" x2="1"><stop offset="0" stop-color="#2fe39c" stop-opacity="0"/><stop offset=".5" stop-color="#3cf0b0"/><stop offset="1" stop-color="#2fe39c" stop-opacity="0"/></linearGradient>
+              <radialGradient id="siri-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <filter id="siri-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
+              <clipPath id="siri-clip"><circle cx="50" cy="50" r="48"/></clipPath>
+            </defs>
+            <circle cx="50" cy="50" r="48" fill="url(#siri-ball)"/>
+            <g class="siri-ribbons" clip-path="url(#siri-clip)" filter="url(#siri-soft)">
+              <path d="M6 50C22 22 38 22 50 50S78 78 94 50C78 36 64 38 50 50S22 64 6 50Z" fill="url(#siri-blue)" opacity=".95"/>
+              <path d="M6 50C22 76 38 78 50 50S78 20 94 50C78 64 64 62 50 50S22 38 6 50Z" fill="url(#siri-pink)" opacity=".95"/>
+              <path d="M10 50C26 32 40 34 50 50S74 68 90 50C74 60 62 58 50 50S26 42 10 50Z" fill="url(#siri-green)" opacity=".9"/>
+            </g>
+            <ellipse class="siri-core" cx="50" cy="50" rx="16" ry="6" fill="url(#siri-core)" opacity=".7"/>
+            <circle cx="50" cy="50" r="47.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+            <ellipse cx="50" cy="22" rx="28" ry="12" fill="#fff" opacity=".08"/>
+          </svg>
+          <span class="siri-label" aria-hidden="true">Memoji me</span>
+        </button>
+        <p class="sr-only siri-status" role="status"></p>
+      </div>
+
+      <!-- 3. Office hours (Calendar widget) -->
+      <section class="tile tile--office" aria-label="Office hours" data-email="dhatwaliaankur5@gmail.com" data-calendly="https://calendly.com/dhatwaliaankur5/30min">
+        <div class="ch-head">
+          <div>
+            <p class="ch-weekday">Office hours</p>
+            <p class="ch-date" hidden></p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </div>
+        <ul class="ch-events">
+          <li class="ch-event ch-event--booked"><span class="ch-title">Strategy &middot; McCann</span><span class="ch-time">Jul &ndash; Aug 2026</span></li>
+          <li class="ch-event ch-event--booked"><span class="ch-title">Product &middot; Marqueting Ventures</span><span class="ch-time">May &ndash; Jun 2026</span></li>
+          <li class="ch-event ch-event--open">
+            <button class="ch-slot" type="button" aria-expanded="false" aria-controls="ch-days">
+              <span class="ch-title">Internships &amp; Collabs &middot; Chat</span>
+              <span class="ch-time"><span class="ch-status">Open to exploration</span><span class="ch-cta" aria-hidden="true">Let&rsquo;s talk &rarr;</span></span>
+              <span class="ch-tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
+            </button>
+            <div class="ch-days" id="ch-days" inert>
+              <div class="ch-days-inner"></div>
+            </div>
+          </li>
+        </ul>
+        <p class="ch-foot">Chandigarh, India &middot; Open to relocate or travel<span class="sr-only"> for product and strategy internships</span></p>
+        <p class="sr-only" aria-live="polite"></p>
+      </section>
+
+      <!-- 4. App switcher -->
+      <section class="tile tile--switcher" aria-label="Where to find me">
+        <p class="tile-app sw-label"><img class="tile-app-icon sw-label-icon" src="assets/apps/notion.svg" alt=""><span class="sw-label-name">Notion</span></p>
+
+        <div class="sw-cards">
+          <div class="sw-panel is-active" data-app="notion">
+            <a class="sw-card" href="https://ankur-dhatwalia.notion.site/" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/notion.svg" alt=""><span class="sw-card-text">Ankur&rsquo;s Notion Workspace</span></span>
+              <span class="sw-card-url">ankur-dhatwalia.notion.site</span>
+            </a>
+            <div class="sw-card">
+              <span class="sw-card-title"><span class="sw-card-text">MV Impact Dashboard (85% less reporting)</span></span>
+              <span class="sw-card-url">Product &amp; Automation</span>
+            </div>
+            <div class="sw-card">
+              <span class="sw-card-title"><span class="sw-card-text">Apple Pay: India Market Entry</span></span>
+              <span class="sw-card-url">Strategy &amp; Research</span>
+            </div>
+            <a class="sw-card" href="/projects/orbital-intelligence/">
+              <span class="sw-card-title"><span class="sw-card-text">Orbital Intelligence (Pyodide Sim)</span></span>
+              <span class="sw-card-url">satellite-orbital-intelligence.netlify.app</span>
+            </a>
+          </div>
+          <div class="sw-panel" data-app="dia">
+            <a class="sw-card" href="https://x.com/ankurdhatwaliaa" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/tabs/x.svg" alt="" loading="lazy" decoding="async"><span class="sw-card-text">Ankur Dhatwalia (@ankurdhatwaliaa)</span></span>
+              <span class="sw-card-url">x.com/ankurdhatwaliaa</span>
+            </a>
+            <a class="sw-card" href="https://github.com/arurana24/" target="_blank" rel="noopener">
+              <span class="sw-card-title"><span class="sw-emoji">&#x1F4BB;</span><span class="sw-card-text">GitHub (@arurana24)</span></span>
+              <span class="sw-card-url">github.com/arurana24</span>
+            </a>
+            <a class="sw-card" href="https://www.linkedin.com/in/ankur-dhatwalia/" target="_blank" rel="noopener">
+              <span class="sw-card-title"><span class="sw-emoji">&#x1F4BC;</span><span class="sw-card-text">LinkedIn &middot; Ankur Dhatwalia</span></span>
+              <span class="sw-card-url">linkedin.com/in/ankur-dhatwalia</span>
+            </a>
+            <a class="sw-card" href="https://coolors.co/" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/tabs/coolors.svg" alt="" loading="lazy" decoding="async"><span class="sw-card-text">Coolors: Palette generator</span></span>
+              <span class="sw-card-url">coolors.co</span>
+            </a>
+            <a class="sw-card" href="https://aiuxplayground.com/" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/tabs/aiuxplayground.svg" alt="" loading="lazy" decoding="async"><span class="sw-card-text">AI UX Playground</span></span>
+              <span class="sw-card-url">aiuxplayground.com</span>
+            </a>
+          </div>
+          <div class="sw-panel" data-app="gumroad">
+            <div class="sw-card">
+              <span class="sw-card-title"><img src="assets/apps/gumroad.svg" alt=""><span class="sw-card-text">Gumroad</span></span>
+              <span class="sw-card-url">Coming soon</span>
+            </div>
+          </div>
+          <div class="sw-panel" data-app="substack">
+            <div class="sw-card">
+              <span class="sw-card-title"><img src="assets/apps/substack.svg" alt=""><span class="sw-card-text">Substack</span></span>
+              <span class="sw-card-url">Coming soon</span>
+            </div>
+          </div>
+          <div class="sw-panel" data-app="podcasts">
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/dwarkesh-podcast/id1516093381" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">Dwarkesh Podcast</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/dwarkesh-podcast/id1516093381</span>
+            </a>
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/latent-space-the-ai-engineer-podcast/id1660443174" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">Latent Space</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/latent-space-the-ai-engineer-podcast/id1660443174</span>
+            </a>
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/no-priors-artificial-intelligence-technology-startups/id1661655381" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">No Priors</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/no-priors-artificial-intelligence-technology-startups/id1661655381</span>
+            </a>
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/how-i-ai/id1800539150" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">How I AI</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/how-i-ai/id1800539150</span>
+            </a>
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/hard-fork/id1528594034" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">Hard Fork</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/hard-fork/id1528594034</span>
+            </a>
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1768823155" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">The Pragmatic Engineer</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1768823155</span>
+            </a>
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding/id958197775" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">20VC</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding/id958197775</span>
+            </a>
+            <a class="sw-card" href="https://podcasts.apple.com/us/podcast/lex-fridman-podcast/id1434243584" target="_blank" rel="noopener">
+              <span class="sw-card-title"><img src="assets/apps/podcasts.svg" alt=""><span class="sw-card-text">Lex Fridman Podcast</span></span>
+              <span class="sw-card-url">podcasts.apple.com/us/podcast/lex-fridman-podcast/id1434243584</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sw-dock">
+          <button type="button" class="sw-app is-active sw-app--padded" data-app="notion" aria-label="Notion" aria-pressed="true">
+            <img src="assets/apps/notion.svg" alt="">
+          </button>
+          <button type="button" class="sw-app" data-app="dia" aria-label="Dia" aria-pressed="false">
+            <img src="assets/apps/dia.svg" alt="">
+          </button>
+          <button type="button" class="sw-app sw-app--padded" data-app="gumroad" aria-label="Gumroad" aria-pressed="false">
+            <img src="assets/apps/gumroad.svg" alt="">
+          </button>
+          <button type="button" class="sw-app" data-app="substack" aria-label="Substack" aria-pressed="false">
+            <img src="assets/apps/substack.svg" alt="">
+          </button>
+          <button type="button" class="sw-app" data-app="podcasts" aria-label="Apple Podcasts" aria-pressed="false">
+            <img src="assets/apps/podcasts.svg" alt="">
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Mail / Thoughts -->
+      <section class="tile tile--newsletter" aria-label="Thoughts and notes">
+        <div class="ml-sidebar" aria-hidden="true">
+          <div class="ss-lights"><span></span><span></span><span></span></div>
+          <p class="ml-heading">Favourites</p>
+          <p class="ml-box is-current">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M4 13h3l3 3h4l3 -3h3"/></svg>
+            Thoughts<span class="ml-count">4</span>
+          </p>
+          <p class="ml-box">
+            <svg class="ml-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg>
+            Ankurism
+          </p>
+          <p class="ml-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></svg>
+            Sent
+          </p>
+        </div>
+        <div class="ml-main">
+          <div class="ml-toolbar">
+            <div>
+              <p class="ml-title"><a href="/about/">Mindset &amp; Notes</a></p>
+              <p class="ml-sub">Ankur Dhatwalia &middot; things I think about</p>
+            </div>
+            <a class="ml-subscribe" href="/about/">Read more</a>
+          </div>
+          <ul class="ml-list">
+            <li class="ml-item">
+              <button type="button" class="ml-row ml-new" data-note="product">
+                <span class="ml-dot"></span><span class="ml-from">Product</span><span class="ml-date">Lens</span>
+                <span class="ml-subject">Friction, flow, and making things easy</span>
+                <span class="ml-preview">Why do people drop off at step three? Why does a simple task take five taps? I&rsquo;m drawn to things that feel easy.</span>
+              </button>
+            </li>
+            <li class="ml-item">
+              <button type="button" class="ml-row" data-note="strategy">
+                <span class="ml-dot"></span><span class="ml-from">Strategy</span><span class="ml-date">Lens</span>
+                <span class="ml-subject">Positioning, judgement &amp; insights</span>
+                <span class="ml-preview">Making a call when the data is incomplete, which is always. Where does one small shift change the whole picture?</span>
+              </button>
+            </li>
+            <li class="ml-item">
+              <button type="button" class="ml-row is-read" data-note="ankurism">
+                <span class="ml-dot"></span><span class="ml-from">Ankurism</span><span class="ml-date">Note</span>
+                <span class="ml-subject">Overthinking is just research without a deadline</span>
+                <span class="ml-preview">Aerospace taught me drag is inevitable. Strategy taught me to design around it.</span>
+              </button>
+            </li>
+            <li class="ml-item">
+              <button type="button" class="ml-row is-read" data-note="next">
+                <span class="ml-dot"></span><span class="ml-from">Next</span><span class="ml-date">Open</span>
+                <span class="ml-subject">Looking for internships in product &amp; strategy</span>
+                <span class="ml-preview">I won&rsquo;t show up with every answer. I&rsquo;ll show up with good questions, energy, and willingness to build.</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. Freeform board -->
+      <section class="tile tile--freeform" aria-label="Freeform board: Ankur's career timeline">
+        <header class="ff-titlebar">
+          <div class="ff-lights">
+            <span class="ff-light" aria-hidden="true"></span>
+            <span class="ff-light" aria-hidden="true"></span>
+            <button class="ff-light ff-light--zoom" type="button" tabindex="-1" aria-hidden="true" title="Expand"></button>
+          </div>
+
+          <div class="ff-tools" role="toolbar" aria-label="Add to the board">
+            <button class="ff-tool" type="button" data-add="note" aria-label="Add a sticky note" title="Sticky note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15v9.5l-5.5 5.5H4.5z"/><path d="M19.5 14H14v5.5"/></svg>
+            </button>
+            <button class="ff-tool" type="button" data-add="shape" aria-label="Add a shape" aria-expanded="false" aria-controls="ff-shapes" title="Shape">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9.5" width="10.5" height="10.5" rx="1.5"/><circle cx="15.5" cy="8.5" r="5"/></svg>
+            </button>
+            <button class="ff-tool" type="button" data-add="text" aria-label="Add a text box" title="Text box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.5 16.5 12 7.5l3.5 9M9.7 13.6h4.6"/></svg>
+            </button>
+            <button class="ff-tool ff-tool--media" type="button" data-add="media" aria-label="Add a photo from your device" title="Photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+            </button>
+            <button class="ff-tool" type="button" data-add="pen" aria-label="Draw with the pen" aria-pressed="false" title="Pen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 15.4 15.9 5.1a2 2 0 0 1 2.9 0l.1.1a2 2 0 0 1 0 2.9L8.6 18.4z"/><path d="m14.2 6.8 3 3"/></svg>
+            </button>
+          </div>
+
+          <div class="ff-actions">
+            <button class="ff-tool ff-tool--history" type="button" data-act="undo" aria-label="Undo" title="Undo (&#x2318;Z)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 4.5 11 9 15.5"/><path d="M5 11h9.5a4.75 4.75 0 0 1 0 9.5H12"/></svg>
+            </button>
+            <button class="ff-tool ff-tool--history" type="button" data-act="redo" aria-label="Redo" title="Redo (&#x21E7;&#x2318;Z)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6.5 19.5 11 15 15.5"/><path d="M19 11H9.5a4.75 4.75 0 0 0 0 9.5H12"/></svg>
+            </button>
+            <button class="ff-tool ff-tool--reset" type="button" data-act="reset" aria-label="Reset the board" aria-expanded="false" aria-controls="ff-reset" title="Reset board">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.5a7.3 7.3 0 1 0 2.1-5.6"/><path d="M5 4.5v3.9h3.9"/></svg>
+            </button>
+            <button class="ff-tool ff-expand" type="button" aria-expanded="false" aria-label="Expand the board" title="Expand">
+              <svg class="ff-icon-grow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h5.5V10M19.5 4.5l-6 6M10 19.5H4.5V14M4.5 19.5l6-6"/></svg>
+              <svg class="ff-icon-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10h-5V5M14 10l6-6M5 14h5v5M10 14l-6 6"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="ff-viewport" tabindex="0" role="application" aria-roledescription="board"
+             aria-label="Board. Drag the background to move around, pinch or hold Command and scroll to zoom. Tab to reach each item.">
+          <div class="ff-world">
+            <svg class="ff-links" aria-hidden="true">
+              <defs>
+                <marker id="ff-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+                  <path class="ff-arrowhead" d="M1.5 1.5 8.5 5 1.5 8.5"/>
+                </marker>
+              </defs>
+              <g class="ff-links-g"></g>
+            </svg>
+            <div class="ff-items"></div>
+            <svg class="ff-strokes" aria-hidden="true"><g class="ff-strokes-g"></g></svg>
+          </div>
+
+          <div class="ff-float ff-zoom ff-ui" role="group" aria-label="Zoom">
+            <button class="ff-tool" type="button" data-zoom="out" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+            </button>
+            <button class="ff-zoom-value" type="button" aria-label="Zoom to 100%">100%</button>
+            <button class="ff-tool" type="button" data-zoom="in" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+            </button>
+            <button class="ff-tool" type="button" data-zoom="fit" aria-label="Zoom to fit the whole board" title="Zoom to fit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15"/></svg>
+            </button>
+          </div>
+
+          <div class="ff-float ff-ctx ff-ui" role="toolbar" aria-label="Selected item" hidden></div>
+          <div class="ff-float ff-penbar ff-ui" role="toolbar" aria-label="Pen" hidden></div>
+          <div class="ff-toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="ff-pop ff-shapes" id="ff-shapes" role="menu" aria-label="Shapes" hidden></div>
+        <div class="ff-pop ff-reset" id="ff-reset" role="dialog" aria-label="Reset the board" hidden>
+          <p>Reset the board?</p>
+          <small>Everything goes back to how Ankur left it. Your notes, photos and drawings are removed.</small>
+          <div class="ff-reset-row">
+            <button class="ff-btn" type="button" data-reset="cancel">Cancel</button>
+            <button class="ff-btn ff-btn--danger" type="button" data-reset="confirm">Reset</button>
+          </div>
+        </div>
+        <input class="ff-file" type="file" id="ff-file" accept="image/*" tabindex="-1" aria-hidden="true">
+      </section>
+
+      <!-- 7. Photo Booth -->
+      <button class="tile tile--photobooth pb-launch" type="button" aria-label="Open Photo Booth">
+        <span class="tile-app"><img class="tile-app-icon" src="assets/apps/photobooth.svg" alt="">Photo Booth</span>
+        <img src="assets/apps/photobooth.svg" alt="" class="pb-app-icon" width="76" height="76">
+        <span class="caption"><span aria-hidden="true">&#x1F4F8; </span>Go on, take a selfie<span class="sr-only"> in Photo Booth. Nothing is saved or uploaded</span></span>
+      </button>
+
+      <!-- 8. Photos -->
+      <section class="tile tile--photos" aria-label="Travel photos across India" aria-roledescription="slideshow">
+        <div class="ph-slides">
+          <figure class="ph-slide is-active"
+                  data-device="Apple iPhone 15" data-lens="Main Camera &mdash; 26 mm f1.6" data-mp="12" data-date="2026-02-14">
+            <img src="assets/photos/india-chandigarh-sukhna.jpg" alt="Warm sunset sky and golden glow across Sukhna Lake in Chandigarh" decoding="async">
+            <figcaption>&#x1F4CD; Sukhna Lake, Chandigarh</figcaption>
+          </figure>
+          <figure class="ph-slide"
+                  data-device="Apple iPhone 15" data-lens="Main Camera &mdash; 26 mm f1.6" data-mp="12" data-date="2025-10-18">
+            <img src="assets/photos/india-spiti.jpg" alt="Whitewashed buildings of Key Monastery perched on a rocky mountainside in Spiti Valley" loading="lazy" decoding="async">
+            <figcaption>&#x1F4CD; Spiti Valley, Himachal</figcaption>
+          </figure>
+          <figure class="ph-slide"
+                  data-device="Apple iPhone 15" data-lens="Main Camera &mdash; 26 mm f1.6" data-mp="12" data-date="2025-06-09">
+            <img src="assets/photos/india-manali.jpg" alt="Red paraglider soaring past tall pine trees and snow-dusted peaks in Solang Valley" loading="lazy" decoding="async">
+            <figcaption>&#x1F4CD; Solang Valley, Himachal</figcaption>
+          </figure>
+          <figure class="ph-slide"
+                  data-device="Apple iPhone 15" data-lens="Main Camera &mdash; 26 mm f1.6" data-mp="12" data-date="2025-03-21">
+            <img src="assets/photos/india-jaipur.jpg" alt="Sandstone facade of Hawa Mahal rising above Jaipur streets under bright blue sky" loading="lazy" decoding="async">
+            <figcaption>&#x1F4CD; Jaipur, Rajasthan</figcaption>
+          </figure>
+          <figure class="ph-slide"
+                  data-device="Apple iPhone 15" data-lens="Main Camera &mdash; 26 mm f1.6" data-mp="12" data-date="2025-03-24">
+            <img src="assets/photos/india-udaipur.jpg" alt="Golden sunset clouds reflecting across Lake Pichola and the Lake Palace in Udaipur" loading="lazy" decoding="async">
+            <figcaption>&#x1F4CD; Lake Pichola, Udaipur</figcaption>
+          </figure>
+          <figure class="ph-slide"
+                  data-device="Apple iPhone 15" data-lens="Ultra Wide Camera &mdash; 13 mm f2.4" data-mp="12" data-date="2024-09-12">
+            <img src="assets/photos/india-ladakh.jpg" alt="Deep royal blue waters of Pangong Tso ringed by snow-dusted Ladakh mountains" loading="lazy" decoding="async">
+            <figcaption>&#x1F4CD; Pangong Tso, Ladakh</figcaption>
+          </figure>
+          <figure class="ph-slide"
+                  data-device="Apple iPhone 15" data-lens="Main Camera &mdash; 26 mm f1.6" data-mp="12" data-date="2026-01-19">
+            <img src="assets/photos/india-mumbai.jpg" alt="Queen's Necklace promenade and Mumbai skyline glowing at blue hour along Marine Drive" loading="lazy" decoding="async">
+            <figcaption>&#x1F4CD; Marine Drive, Mumbai</figcaption>
+          </figure>
+        </div>
+
+        <button type="button" class="ph-next" aria-label="Show next photo"></button>
+
+        <button class="ph-info-button" type="button" aria-label="Photo details" aria-expanded="false" aria-controls="ph-info" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.1"/></svg>
+        </button>
+        <div class="ph-info" id="ph-info" hidden>
+          <p class="ph-info-date"></p>
+          <div class="ph-info-card">
+            <p class="ph-info-device"></p>
+            <p class="ph-info-lens"></p>
+            <p class="ph-info-mp"></p>
+          </div>
+        </div>
+
+        <span class="ph-icon" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <g class="ph-petals">
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#f89c32" transform="rotate(0 50 50)"/>
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#f7d235" transform="rotate(45 50 50)"/>
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#b3d43f" transform="rotate(90 50 50)"/>
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#5dc15b" transform="rotate(135 50 50)"/>
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#3bb3c3" transform="rotate(180 50 50)"/>
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#4f86e3" transform="rotate(225 50 50)"/>
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#9a66d1" transform="rotate(270 50 50)"/>
+              <rect x="39" y="14" width="22" height="37" rx="11" fill="#ec4e72" transform="rotate(315 50 50)"/>
+            </g>
+          </svg>
+        </span>
+
+        <div class="ph-dots" aria-hidden="true"></div>
+      </section>
+
+      <!-- 9. YouTube Music -->
+      <section class="tile tile--spotify" aria-label="Ankur's FOCUSED playlist on YouTube Music">
+        <div class="sp-head">
+          <div class="sp-glow" aria-hidden="true"></div>
+
+          <header class="sp-top">
+            <span class="tile-app"><svg class="tile-app-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ff0000"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="#fff" stroke-width="1.3"/><polygon points="10,8.7 16,12 10,15.3" fill="#fff"/></svg>
+YouTube Music</span>
+            <a class="sp-open" href="https://music.youtube.com/playlist?list=PLMtzK6-IlLmk" target="_blank" rel="noopener">Open playlist &#x2197;</a>
+          </header>
+
+          <div class="sp-hero">
+            <img class="sp-cover" src="assets/playlists/focused-cover.jpg" alt="FOCUSED playlist cover" loading="lazy">
+            <div class="sp-hero-text">
+              <span class="sp-kicker">FOCUSED &middot; 7 tracks</span>
+              <h2 class="sp-title">Experience (Reimagined)</h2>
+              <p class="sp-meta"><strong class="sp-artist">Ludovico Einaudi</strong> &middot; <span class="sp-detail">6:21</span></p>
+            </div>
+            <a class="sp-play" href="https://music.youtube.com/watch?v=X0uOx8nj67M&list=PLMtzK6-IlLmk" target="_blank" rel="noopener" aria-label="Play Experience (Reimagined) on YouTube Music">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="sp-list-head" aria-hidden="true"><span>#</span><span>Title</span><span>Time</span></div>
+        <ul class="sp-list">
+          <li><button type="button" class="sp-row is-active" aria-pressed="true"
+                data-detail="6:21" data-color="#2e6f4e"
+                data-url="https://music.youtube.com/watch?v=X0uOx8nj67M&list=PLMtzK6-IlLmk">
+            <span class="sp-num">1</span>
+            <img src="assets/playlists/track-1.jpg" alt="" loading="lazy">
+            <span class="sp-name"><span class="sp-name-title">Experience (Reimagined)</span><small>Ludovico Einaudi</small></span>
+            <span class="sp-count">6:21</span>
+          </button></li>
+          <li><button type="button" class="sp-row" aria-pressed="false"
+                data-detail="5:58" data-color="#28589c"
+                data-url="https://music.youtube.com/watch?v=PhXEL2FRSag&list=PLMtzK6-IlLmk">
+            <span class="sp-num">2</span>
+            <img src="assets/playlists/track-2.jpg" alt="" loading="lazy">
+            <span class="sp-name"><span class="sp-name-title">Einaudi: Nuvole Bianche</span><small>Ludovico Einaudi</small></span>
+            <span class="sp-count">5:58</span>
+          </button></li>
+          <li><button type="button" class="sp-row" aria-pressed="false"
+                data-detail="3:29" data-color="#1e4b45"
+                data-url="https://music.youtube.com/watch?v=90DKXLbzLto&list=PLMtzK6-IlLmk">
+            <span class="sp-num">3</span>
+            <img src="assets/playlists/track-3.jpg" alt="" loading="lazy">
+            <span class="sp-name"><span class="sp-name-title">The Night We Met</span><small>Lord Huron</small></span>
+            <span class="sp-count">3:29</span>
+          </button></li>
+          <li><button type="button" class="sp-row" aria-pressed="false"
+                data-detail="4:51" data-color="#3c3c44"
+                data-url="https://music.youtube.com/watch?v=DdI598gKkKw&list=PLMtzK6-IlLmk">
+            <span class="sp-num">4</span>
+            <img src="assets/playlists/track-4.jpg" alt="" loading="lazy">
+            <span class="sp-name"><span class="sp-name-title">Apocalypse</span><small>Cigarettes After Sex</small></span>
+            <span class="sp-count">4:51</span>
+          </button></li>
+          <li><button type="button" class="sp-row" aria-pressed="false"
+                data-detail="3:37" data-color="#8b3366"
+                data-url="https://music.youtube.com/watch?v=PvM79DJ2PmM&list=PLMtzK6-IlLmk">
+            <span class="sp-num">5</span>
+            <img src="assets/playlists/track-5.jpg" alt="" loading="lazy">
+            <span class="sp-name"><span class="sp-name-title">The Less I Know The Better</span><small>Tame Impala</small></span>
+            <span class="sp-count">3:37</span>
+          </button></li>
+          <li><button type="button" class="sp-row" aria-pressed="false"
+                data-detail="3:40" data-color="#5d4b3c"
+                data-url="https://music.youtube.com/watch?v=arNkB9vxS3Q&list=PLMtzK6-IlLmk">
+            <span class="sp-num">6</span>
+            <img src="assets/playlists/track-6.jpg" alt="" loading="lazy">
+            <span class="sp-name"><span class="sp-name-title">Mountains</span><small>Hans Zimmer</small></span>
+            <span class="sp-count">3:40</span>
+          </button></li>
+          <li><button type="button" class="sp-row" aria-pressed="false"
+                data-detail="2:07" data-color="#5d4b3c"
+                data-url="https://music.youtube.com/watch?v=7GlsxNI4LVI&list=PLMtzK6-IlLmk">
+            <span class="sp-num">7</span>
+            <img src="assets/playlists/track-6.jpg" alt="" loading="lazy">
+            <span class="sp-name"><span class="sp-name-title">Cornfield Chase</span><small>Hans Zimmer</small></span>
+            <span class="sp-count">2:07</span>
+          </button></li>
+        </ul>
+
+        <div class="sp-player">
+          <img class="sp-player-cover" src="assets/playlists/track-1.jpg" alt="" loading="lazy">
+          <div class="sp-player-name">
+            <span class="sp-player-title">Experience (Reimagined)</span>
+            <small class="sp-player-artist">Ludovico Einaudi &middot; FOCUSED</small>
+          </div>
+          <div class="sp-player-controls">
+            <button class="sp-skip" aria-label="Previous" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.5l-11 6.5 11 6.5z" fill="currentColor"/></svg></button>
+            <button class="sp-skip sp-player-play" aria-label="Pause" type="button"><svg class="sp-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z" fill="currentColor"/></svg><svg class="sp-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+            <button class="sp-skip" aria-label="Next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button>
+          </div>
+          <div class="sp-progress"><span></span></div>
+        </div>
+      </section>
+
+      <!-- 10. Books -->
+      <section class="tile tile--books" aria-label="What interests Ankur">
+        <div class="bk-tile-text">
+          <span class="tile-app bk-tile-app"><span class="bk-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Books</span>
+          <h2 class="bk-tile-title">What interests me</h2>
+          <p class="bk-tile-sub">Product, strategy, AI &amp; aerospace &mdash; no ratings, just rabbit holes</p>
+        </div>
+        <div class="bk-tile-shelf">
+          <img class="bk-tile-cover" src="assets/books/book-1.jpg" alt="The Design of Everyday Things" loading="lazy">
+          <img class="bk-tile-cover" src="assets/books/book-2.jpg" alt="Zero to One" loading="lazy">
+          <img class="bk-tile-cover" src="assets/books/book-3.jpg" alt="Good Strategy Bad Strategy" loading="lazy">
+        </div>
+      </section>
+
+      <!-- 11. Contact -->
+      <section class="tile tile--contact" aria-label="Contact Ankur">
+        <div class="ct-head">
+          <img class="ct-photo" src="assets/avatar/photo.jpg?v=3" alt="">
+          <p class="ct-name">Ankur Dhatwalia</p>
+          <p class="ct-note">Product &amp; Strategy &middot; Always one more tab open</p>
+        </div>
+        <div class="ct-actions">
+          <a class="ct-action" href="mailto:dhatwaliaankur5@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M4 13h3l3 3h4l3 -3h3"/></svg><span>mail</span></a>
+          <a class="ct-action" href="https://www.linkedin.com/in/ankur-dhatwalia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>linkedin</span></a>
+          <a class="ct-action" href="https://x.com/ankurdhatwaliaa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>x</span></a>
+          <a class="ct-action" href="https://drive.google.com/file/d/16wSZc6GCaNs6V7LHrFfQNWt-hkCc8W6e/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>resume</span></a>
+        </div>
+        <div class="ct-field">
+          <a class="ct-field-link" href="mailto:dhatwaliaankur5@gmail.com">
+            <span class="ct-field-label">email</span>
+            <span class="ct-field-value">dhatwaliaankur5@gmail.com</span>
+          </a>
+          <button class="ct-copy" type="button" aria-label="Copy email" aria-expanded="false">
+            <svg class="ct-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1 -2 -2V4a2 2 0 0 1 2 -2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="ct-done-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 12. Find My -->
+      <section class="tile tile--findmy" aria-label="Ankur's location in Chandigarh on Apple Maps">
+        <img class="fm-map fm-map-img" src="assets/findmy/chandigarh-apple-maps.png" alt="" loading="lazy" decoding="async">
+        <div class="fm-person" aria-hidden="true">
+          <div class="fm-halo"></div>
+          <div class="fm-dot"></div>
+          <div class="fm-pin"><img src="assets/avatar/photo.jpg?v=3" alt=""></div>
+        </div>
+
+        <div class="fm-card">
+          <img src="assets/avatar/photo.jpg?v=3" alt="">
+          <div class="fm-card-text">
+            <strong>Ankur Dhatwalia</strong>
+            <small class="fm-status">Chandigarh Golf Club</small>
+          </div>
+        </div>
+
+        <div class="fm-controls">
+          <button class="fm-compass" type="button" aria-label="Reset map view" title="Reset view">N</button>
+          <div class="fm-zoom">
+            <button type="button" class="fm-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" class="fm-zoom-out" aria-label="Zoom out" title="Zoom out">&#x2212;</button>
+          </div>
+        </div>
+        <p class="fm-legal">&copy; Apple Maps</p>
+      </section>
+
+      <!-- 13. Featured story -->
+      <a class="tile tile--news" href="/about/" aria-label="A mind that rarely sits still">
+        <img class="nw-cover nw-cover--light" src="assets/og/news-light.jpg" alt="" loading="lazy">
+        <img class="nw-cover nw-cover--dark" src="assets/og/news-bg.jpg" alt="" loading="lazy">
+        <div class="nw-fade" aria-hidden="true"></div>
+        <div class="nw-content">
+          <span class="nw-source">Ankur Dhatwalia</span>
+          <h2 class="nw-title">A mind that rarely sits still &mdash; Aerospace, Strategy &amp; Product</h2>
+          <span class="nw-app"><img src="assets/apps/notion.svg" alt="" loading="lazy">Read About Me</span>
+        </div>
+      </a>
+
+      <!-- 14. ⌘K shortcut -->
+      <button class="tile tile--shortcut" type="button" aria-label="Open search">
+        <div class="kc-keys">
+          <span class="kc-key kc-key--mod" data-key="meta"><span class="kc-cap">&#x2318;</span></span>
+          <span class="kc-plus" aria-hidden="true">+</span>
+          <span class="kc-key" data-key="k"><span class="kc-cap">K</span></span>
+        </div>
+        <p class="kc-hint" aria-hidden="true">&#x2318; Control &nbsp;+&nbsp; K Search</p>
+        <p class="kc-tap" aria-hidden="true">Tap to search</p>
+        <span class="arrow" aria-hidden="true">&#x2197;</span>
+      </button>
+
+    </div>
+
+    <!-- Rearrange controls -->
+    <div class="ra-controls">
+      <button class="ra-edit" type="button" aria-label="Edit layout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0 -2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2 -2v-7"/><path d="M18.5 2.5 20.5 4.5"/><path d="M16 2 22 8"/></svg>
+        <span>Edit layout</span>
+      </button>
+      <button class="ra-replay" type="button" data-replay-tour aria-label="Replay Tour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Replay Tour</span>
+      </button>
+    </div>
+
+    <div class="ra-bar" hidden>
+      <button class="ra-reset" type="button" disabled>Reset board</button>
+      <button class="ra-done" type="button">Done</button>
+    </div>
+
+  </main>
+
+  <!-- Spotlight search -->
+  <div class="spotlight" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="sl-panel">
+      <input type="search" class="sl-input" placeholder="Search Ankur's site&hellip;" aria-label="Search the site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <ul class="sl-results" role="listbox"></ul>
+      <p class="sl-hint" hidden>Press &#x2318;K or / to close</p>
+    </div>
+  </div>
+
+  <!-- Photo Booth modal -->
+  <div class="pb-modal" hidden role="dialog" aria-modal="true" aria-label="Photo Booth">
+    <div class="pb-window">
+      <header class="pb-header">
+        <div class="window-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h1 class="pb-title">Photo Booth</h1>
+        <button class="pb-close" type="button" aria-label="Close Photo Booth">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="pb-content">
+        <div class="pb-preview" aria-hidden="true">
+          <video class="pb-video" autoplay muted playsinline></video>
+          <div class="pb-effects" aria-hidden="true">
+            <button type="button" class="pb-effect is-active" data-filter="none" aria-label="Normal">Normal</button>
+            <button type="button" class="pb-effect" data-filter="grayscale(1) contrast(1.4) sepia(1) hue-rotate(-30deg) saturate(5)" aria-label="Thermal Camera">Thermal</button>
+            <button type="button" class="pb-effect" data-filter="invert(1) grayscale(1) contrast(1.2)" aria-label="X-Ray">X-Ray</button>
+            <button type="button" class="pb-effect" data-filter="saturate(3) contrast(1.6) hue-rotate(60deg)" aria-label="Pop Art">Pop Art</button>
+          </div>
+        </div>
+        <div class="pb-controls">
+          <button class="pb-shutter" type="button" aria-label="Take photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </button>
+          <button class="pb-flip" type="button" aria-label="Flip camera">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M20 12H4"/></svg>
+          </button>
+        </div>
+        <p class="pb-hint">Tap the shutter to capture. Effects: Normal, Thermal, X-Ray, Pop Art.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mindset & Notes floating Apple-style pop-up -->
+  <div class="ml-modal" id="ml-modal" role="dialog" aria-modal="true" aria-labelledby="ml-modal-title" hidden>
+    <div class="ml-window">
+      <div class="ml-modal-bar">
+        <div class="ss-lights" aria-hidden="true">
+          <span data-ml-close></span><span></span><span></span>
+        </div>
+        <span class="ml-modal-kicker" id="ml-modal-kicker">Mindset &amp; Notes</span>
+        <button class="ml-modal-close" type="button" aria-label="Close note" data-ml-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="ml-modal-body">
+        <span class="ml-modal-tag" id="ml-modal-tag">Product &middot; Lens</span>
+        <h2 class="ml-modal-title" id="ml-modal-title">Friction, flow, and making things easy</h2>
+        <div class="ml-modal-copy" id="ml-modal-copy"></div>
+        <ul class="ml-modal-points" id="ml-modal-points"></ul>
+      </div>
+      <div class="ml-modal-foot">
+        <div class="ml-modal-tabs" role="tablist" aria-label="Switch note">
+          <button type="button" class="ml-modal-tab" data-note="product">Product</button>
+          <button type="button" class="ml-modal-tab" data-note="strategy">Strategy</button>
+          <button type="button" class="ml-modal-tab" data-note="ankurism">Ankurism</button>
+          <button type="button" class="ml-modal-tab" data-note="next">Next</button>
+        </div>
+        <a class="ml-modal-link" href="/about/">Full story &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast for messages -->
+
+  <!-- Playful Apple-style scroll notification (fires once per visit) -->
+  <div class="ankur-notif" id="ankur-notif" role="status" aria-live="polite" hidden>
+    <button type="button" class="ankur-notif-body" aria-label="Jump to YouTube Music player">
+      <img class="ankur-notif-icon" src="assets/avatar/photo.jpg?v=3" alt="" width="38" height="38">
+      <div class="ankur-notif-copy">
+        <div class="ankur-notif-head">
+          <span class="ankur-notif-app">Ankur</span>
+          <span class="ankur-notif-time">now</span>
+        </div>
+        <p class="ankur-notif-title">Still scrolling?</p>
+        <p class="ankur-notif-text">Go try the YouTube Music player &mdash; yes, it actually plays music.</p>
+      </div>
+    </button>
+    <button type="button" class="ankur-notif-close" aria-label="Dismiss notification">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="utils.js"></script>
+  <script type="module" src="hydrate.js?v=1"></script>
+  <script type="module" src="theme.js"></script>
+  <script type="module" src="memoji.js"></script>
+  <script type="module" src="officehours.js?v=3"></script>
+  <script type="module" src="switcher.js?v=3"></script>
+  <script type="module" src="freeform.js?v=4"></script>
+  <script type="module" src="photobooth.js"></script>
+  <script type="module" src="photos.js"></script>
+  <script type="module" src="playlists.js?v=7"></script>
+  <script type="module" src="findmy.js?v=13"></script>
+  <script type="module" src="rearrange.js?v=5"></script>
+  <script type="module" src="spotlight.js?v=2"></script>
+  <script type="module" src="glass.js"></script>
+  <script type="module" src="look.js"></script>
+  <script type="module" src="sound.js?v=4"></script>
+  <script type="module" src="horizon-intro.js?v=28"></script>
+  <script type="module" src="contact.js"></script>
+  <script type="module" src="books.js"></script>
+  <script type="module" src="haptics.js"></script>
+
+  <!-- Arrival (staggered tile entrance) -->
+  <script>
+    if (document.documentElement.classList.contains('arrive')) {
+      document.documentElement.classList.remove('arrive');
+      document.documentElement.classList.add('intro-on');
+      const tiles = document.querySelectorAll('.grid > .tile');
+      tiles.forEach((tile, i) => {
+        tile.style.animationDelay = (i * 50) + 'ms';
+        tile.classList.add('is-arriving');
+      });
+    }
+  </script>
+</body>
+</html>

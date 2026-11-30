@@ -1,0 +1,320 @@
+/* No CSS transition on .page/.nav transform while JS drives per-frame scroll/rewind */
+html.hz-active body > .page {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 65;
+  will-change: transform, opacity;
+}
+html.hz-active body > .nav,
+html.hz-active body > .theme-toggle,
+html.hz-active body > .hz-rewind {
+  z-index: 66;
+  will-change: opacity;
+}
+.hz-runway {
+  position: relative;
+  width: 100%;
+  height: 360vh;
+  pointer-events: none;
+}
+.hz-runway[hidden] { display: none; }
+
+.hz-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #030305;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.75s ease;
+}
+.hz-stage[hidden] { display: none; }
+
+.hz-canvas,
+.hz-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hz-canvas { z-index: 1; }
+.hz-sparks { z-index: 4; pointer-events: none; }
+
+.hz-debris {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  perspective: 720px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.hz-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: auto;
+  cursor: crosshair;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.hz-skip {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 10;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-system);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease, opacity 0.25s ease;
+}
+.hz-skip:hover { color: #ffffff; transform: translateY(-1px); }
+
+.hz-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-system);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+  pointer-events: auto;
+  cursor: pointer;
+  max-width: calc(100vw - 32px);
+  white-space: nowrap;
+  animation: hzCue 2.4s ease-in-out infinite;
+}
+@keyframes hzCue {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 4px); }
+}
+
+.hz-msg {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  opacity: 0;
+  padding: 20px;
+  text-align: center;
+}
+.hz-msg-kicker {
+  font-family: var(--font-system);
+  font-size: clamp(14px, 1.8vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+.hz-msg-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 94vw;
+  font-family: var(--font);
+  color: #ffffff;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.45);
+}
+.hz-msg-line1 {
+  font-size: clamp(15px, 2.75vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  line-height: 1.18;
+  color: rgba(255, 255, 255, 0.74);
+  white-space: nowrap;
+}
+.hz-msg-line2 {
+  font-size: clamp(22px, 4.1vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: rgba(255, 255, 255, 0.9);
+}
+.hz-msg-product {
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  color: #ffffff;
+}
+
+/* Shared card styles for debris inside Home entrance */
+.hz-stage .deb-ig,
+.hz-stage .deb-fb,
+.hz-stage .deb-slack,
+.hz-stage .deb-notif {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 268px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-family: var(--font-system);
+  color: #ffffff;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+}
+.hz-stage .deb-ig { background: linear-gradient(135deg, rgba(40, 14, 34, 0.9), rgba(22, 14, 28, 0.88)); border: 1px solid rgba(225, 48, 108, 0.48); }
+.hz-stage .deb-fb { background: rgba(16, 24, 40, 0.9); border: 1px solid rgba(24, 119, 242, 0.45); }
+.hz-stage .deb-slack { background: rgba(34, 14, 36, 0.9); border: 1px solid rgba(224, 30, 90, 0.42); }
+.hz-stage .deb-notif { background: rgba(20, 20, 26, 0.86); border: 1px solid rgba(255, 255, 255, 0.18); }
+.hz-stage .deb-notif--doc { border-color: rgba(255, 159, 10, 0.45); background: rgba(32, 22, 12, 0.86); }
+.hz-stage .deb-notif--cal { border-color: rgba(255, 69, 58, 0.45); background: rgba(34, 16, 18, 0.86); }
+.hz-stage .deb-notif--mail { border-color: rgba(10, 132, 255, 0.42); background: rgba(14, 22, 36, 0.86); }
+.hz-stage .deb-notif--aero { border-color: rgba(255, 208, 136, 0.46); background: linear-gradient(135deg, rgba(32, 24, 14, 0.9), rgba(18, 18, 24, 0.88)); }
+.hz-stage .deb-notif--product { border-color: rgba(110, 198, 255, 0.46); background: linear-gradient(135deg, rgba(14, 26, 38, 0.9), rgba(18, 20, 28, 0.88)); }
+
+.hz-stage .deb-wa {
+  display: flex; flex-direction: column; gap: 5px; min-width: 210px; max-width: 268px; padding: 11px 14px;
+  border-radius: 18px 18px 18px 4px; background: rgba(14, 34, 24, 0.88);
+  border: 1px solid rgba(37, 211, 102, 0.36); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  font-family: var(--font-system); color: #ffffff;
+}
+.hz-stage .deb-wa-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10px; font-weight: 700; color: #25d366; text-transform: uppercase; }
+.hz-stage .deb-wa-msg { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 500; }
+.hz-stage .deb-wa-ticks { font-size: 11px; color: #25d366; }
+
+.hz-stage .deb-reel {
+  position: relative; width: 136px; height: 222px; border-radius: 18px; overflow: hidden;
+  background: #111; border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68); font-family: var(--font-system); color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 10px; isolation: isolate;
+}
+.hz-stage .deb-reel-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: hzReelPan 4.5s ease-in-out infinite alternate; }
+@keyframes hzReelPan { 0% { transform: scale(1.04); } 100% { transform: scale(1.18) translate3d(-4%, -3%, 0); } }
+.hz-stage .deb-reel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, transparent 32%, transparent 55%, rgba(0,0,0,0.78) 100%); }
+.hz-stage .deb-reel-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 9.5px; font-weight: 700; }
+.hz-stage .deb-reel-creator { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hz-stage .deb-reel-creator img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+.hz-stage .deb-reel-rail { position: absolute; right: 8px; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 9px; font-weight: 600; }
+.hz-stage .deb-reel-rail span { display: flex; flex-direction: column; align-items: center; }
+.hz-stage .deb-reel-foot { display: flex; flex-direction: column; gap: 5px; padding-right: 26px; }
+.hz-stage .deb-reel-meta { display: flex; flex-direction: column; gap: 2px; font-size: 10px; font-weight: 600; }
+.hz-stage .deb-reel-audio { font-size: 8.5px; color: rgba(255, 255, 255, 0.72); }
+.hz-stage .deb-reel-bar { height: 2.5px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.hz-stage .deb-reel-bar i { display: block; width: 65%; height: 100%; background: #ffffff; animation: hzBar 2.2s linear infinite; }
+@keyframes hzBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(160%); } }
+
+.hz-stage .deb-app-tile { width: 62px; height: 62px; border-radius: 16px; background: rgba(24, 24, 30, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); display: grid; place-items: center; padding: 11px; }
+.hz-stage .deb-app-tile img { width: 100%; height: 100%; object-fit: contain; }
+.hz-stage .deb-tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 12px 12px 6px 6px; background: rgba(26, 26, 34, 0.86); border: 1px solid rgba(255, 255, 255, 0.18); font-family: var(--font-system); font-size: 11.5px; color: rgba(255, 255, 255, 0.9); white-space: nowrap; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52); }
+.hz-stage .deb-tab i { width: 7px; height: 7px; border-radius: 50%; background: #ff453a; display: inline-block; flex-shrink: 0; }
+.hz-stage .deb-tab-copy { display: flex; flex-direction: column; line-height: 1.2; }
+.hz-stage .deb-tab-title { font-weight: 600; color: rgba(255, 255, 255, 0.94); }
+.hz-stage .deb-tab-sub { font-size: 10px; font-weight: 500; color: rgba(255, 255, 255, 0.58); }
+.hz-stage .deb-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18); font-family: var(--font-system); font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, 0.92); white-space: nowrap; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48); }
+.hz-stage .deb-pill--time { background: rgba(34, 18, 48, 0.86); border-color: rgba(191, 90, 242, 0.42); }
+.hz-stage .deb-pill-sub { color: rgba(255, 214, 150, 0.92); font-weight: 500; }
+.hz-stage .deb-win { width: 120px; height: 76px; border-radius: 12px; background: rgba(22, 22, 28, 0.78); border: 1px solid rgba(255, 255, 255, 0.16); padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+.hz-stage .deb-win-dots { display: flex; gap: 4px; }
+.hz-stage .deb-win-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); }
+.hz-stage .deb-win-line { height: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); width: 82%; }
+.hz-stage .deb-win-line--short { width: 54%; }
+.hz-stage .deb-svg-icon { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; display: grid; place-items: center; }
+.hz-stage .deb-svg-icon svg { width: 100%; height: 100%; display: block; }
+.hz-stage .debris-copy { display: flex; flex-direction: column; gap: 1px; line-height: 1.24; min-width: 0; }
+.hz-stage .debris-app { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.56); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hz-stage .debris-text { font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, 0.94); }
+
+/* Circular Liquid Glass Rewind Clock Button (top-right, mirrors .theme-toggle) */
+.hz-rewind {
+  position: fixed;
+  top: 28px;
+  right: 24px;
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  box-shadow: var(--glass-rim);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .25s var(--ease-spring), box-shadow .25s ease;
+}
+.hz-rewind:hover { transform: scale(1.06); }
+.hz-rewind:active { transform: scale(.92); }
+.hz-rewind:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.hz-rewind svg { width: 18px; height: 18px; }
+.hz-rewind-hand {
+  transform-origin: 12px 12px;
+  animation: hzClockSpin 12s linear infinite reverse;
+}
+.hz-rewind:hover .hz-rewind-hand {
+  animation: hzClockSpin 1.6s linear infinite reverse;
+}
+@keyframes hzClockSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 640px) {
+  .hz-skip { top: 18px; right: 16px; font-size: 13px; }
+  .hz-cue { font-size: 11.5px; }
+  .hz-rewind { top: auto; bottom: 18px; right: 16px; width: 40px; height: 40px; }
+  .hz-stage .deb-ig,
+  .hz-stage .deb-fb,
+  .hz-stage .deb-slack,
+  .hz-stage .deb-notif {
+    gap: 7px;
+    max-width: 198px;
+    padding: 7px 10px;
+    border-radius: 13px;
+  }
+  .hz-stage .deb-svg-icon { width: 20px; height: 20px; border-radius: 5px; }
+  .hz-stage .debris-app { font-size: 8.5px; }
+  .hz-stage .debris-text { font-size: 10.5px; }
+  .hz-stage .deb-wa {
+    min-width: 148px;
+    max-width: 198px;
+    padding: 8px 10px;
+    gap: 3px;
+    border-radius: 13px 13px 13px 3px;
+  }
+  .hz-stage .deb-wa-head { font-size: 8.5px; }
+  .hz-stage .deb-wa-msg { font-size: 11px; }
+  .hz-stage .deb-reel {
+    width: 92px;
+    height: 148px;
+    padding: 7px;
+    border-radius: 14px;
+  }
+  .hz-stage .deb-reel-top { font-size: 8px; }
+  .hz-stage .deb-reel-creator img { width: 12px; height: 12px; }
+  .hz-stage .deb-reel-rail { right: 6px; bottom: 22px; gap: 4px; font-size: 7.5px; }
+  .hz-stage .deb-reel-meta { font-size: 8.5px; }
+  .hz-stage .deb-reel-audio { font-size: 7.5px; }
+  .hz-stage .deb-app-tile { width: 44px; height: 44px; padding: 8px; border-radius: 12px; }
+  .hz-stage .deb-tab,
+  .hz-stage .deb-pill { padding: 5px 10px; font-size: 10px; }
+  .hz-stage .deb-tab-sub { font-size: 8.5px; }
+  .hz-stage .deb-win { width: 88px; height: 56px; padding: 7px; border-radius: 10px; }
+}

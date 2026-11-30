@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Studio · /arurana24</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./admin.css?v=2">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+  <section class="ad-gate" id="ad-gate">
+    <div class="ad-gate-card">
+      <div class="ad-card-head">
+        <div class="ad-brand" style="padding:0;">
+          <span class="ad-badge">PAT</span>
+          <div>
+            <strong>Ankur Studio · /arurana24</strong>
+            <small>GitHub PAT Authentication Required</small>
+          </div>
+        </div>
+        <button type="button" class="ad-btn ad-btn--ghost ad-btn--sm" id="gate-theme-btn">Theme</button>
+      </div>
+
+      <p class="ad-muted">Sign in with your GitHub username and Personal Access Token (PAT) with repository write access to edit <code>data.js</code> and publish changes.</p>
+
+      <form class="ad-gate-form" id="ad-gate-form" autocomplete="off">
+        <div class="ad-grid-2">
+          <div class="ad-field">
+            <label for="gate-user">GitHub Login Username</label>
+            <input type="text" id="gate-user" required placeholder="arurana24">
+          </div>
+          <div class="ad-field">
+            <label for="gate-owner">Repo Owner</label>
+            <input type="text" id="gate-owner" required placeholder="arurana24">
+          </div>
+          <div class="ad-field">
+            <label for="gate-repo">Repository Name</label>
+            <input type="text" id="gate-repo" required placeholder="sam-dickie-site">
+          </div>
+          <div class="ad-field">
+            <label for="gate-branch">Branch</label>
+            <input type="text" id="gate-branch" required placeholder="main">
+          </div>
+        </div>
+
+        <div class="ad-field">
+          <label for="gate-path">Path to data.js in Repository</label>
+          <input type="text" id="gate-path" required placeholder="data.js or sam-dickie-site/data.js">
+        </div>
+
+        <div class="ad-field">
+          <label for="gate-pat">GitHub Personal Access Token (PAT)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="password" id="gate-pat" required placeholder="github_pat_... or ghp_..." autocomplete="off">
+            <button type="button" class="ad-btn ad-btn--soft ad-btn--sm" id="gate-pat-toggle">Show</button>
+          </div>
+        </div>
+
+        <div class="ad-field">
+          <label for="gate-remember">Token Storage in Browser</label>
+          <select id="gate-remember">
+            <option value="session">Session only (recommended — clears on tab close)</option>
+            <option value="local">Remember in localStorage on this browser</option>
+          </select>
+        </div>
+
+        <button type="submit" class="ad-btn ad-btn--primary" id="gate-submit-btn">Verify GitHub Login &amp; Unlock Editor</button>
+      </form>
+
+      <div class="ad-log" id="gate-status" hidden></div>
+
+      <details class="ad-gate-help">
+        <summary>How to create a GitHub PAT (takes 60 seconds)</summary>
+        <ol>
+          <li>Open GitHub → <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong>.</li>
+          <li>Select <strong>Only select repositories</strong> → choose your portfolio repo.</li>
+          <li>Under <strong>Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>, then generate and paste the token above.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <div class="ad-shell" id="ad-app" hidden>
+    <aside class="ad-sidebar" aria-label="Admin sections">
+      <div class="ad-brand">
+        <span class="ad-badge">CMS</span>
+        <div>
+          <strong>Ankur Studio</strong>
+          <small>/arurana24 · data.js</small>
+        </div>
+      </div>
+
+      <nav class="ad-nav" id="ad-nav">
+        <button type="button" class="ad-nav-btn is-active" data-tab="github">GitHub &amp; Publish</button>
+        <button type="button" class="ad-nav-btn" data-tab="site">Site Copy &amp; Hero</button>
+        <button type="button" class="ad-nav-btn" data-tab="horizon">Horizon Black Hole</button>
+        <button type="button" class="ad-nav-btn" data-tab="about">About Me</button>
+        <button type="button" class="ad-nav-btn" data-tab="projects">Projects</button>
+        <button type="button" class="ad-nav-btn" data-tab="writings">Writings</button>
+        <button type="button" class="ad-nav-btn" data-tab="widgets">Bento Widgets</button>
+        <button type="button" class="ad-nav-btn" data-tab="media">Media Library</button>
+      </nav>
+
+      <div class="ad-preview-links">
+        <p class="ad-side-label">Open Live Preview</p>
+        <a href="/?tour=1" target="_blank" rel="noopener">Home + Intro ↗</a>
+        <a href="/" target="_blank" rel="noopener">Home Bento ↗</a>
+        <a href="/about/" target="_blank" rel="noopener">About Me ↗</a>
+        <a href="/writing/" target="_blank" rel="noopener">Writing ↗</a>
+        <a href="/projects/" target="_blank" rel="noopener">Projects ↗</a>
+      </div>
+    </aside>
+
+    <div class="ad-main">
+      <header class="ad-topbar">
+        <div class="ad-status-group">
+          <span class="ad-pill ad-pill--user" id="ad-user-pill">@arurana24</span>
+          <span class="ad-pill" id="ad-draft-pill">Saved data.js</span>
+          <span class="ad-sync-note">Auto-saves preview draft</span>
+        </div>
+
+        <div class="ad-top-actions">
+          <button type="button" class="ad-btn ad-btn--ghost ad-btn--sm" id="ad-theme-btn" title="Switch theme">Theme</button>
+          <button type="button" class="ad-btn ad-btn--ghost ad-btn--sm" id="ad-reset-btn">Reset to Saved data.js</button>
+          <button type="button" class="ad-btn ad-btn--soft ad-btn--sm" id="ad-download-btn">Download data.js</button>
+          <button type="button" class="ad-btn ad-btn--primary ad-btn--sm" id="ad-push-btn">Push to GitHub</button>
+          <button type="button" class="ad-btn ad-btn--danger ad-btn--sm" id="ad-logout-btn">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="ad-workspace" id="ad-workspace"></main>
+    </div>
+  </div>
+
+  <div class="ad-toast" id="ad-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./admin.js?v=2"></script>
+</body>
+</html>
