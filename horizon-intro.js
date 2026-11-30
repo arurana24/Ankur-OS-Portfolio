@@ -10,7 +10,7 @@ const pageEl = document.querySelector('body > .page');
 const gridEl = document.querySelector('body > .page > .grid');
 const controlsEl = document.querySelector('.ra-controls');
 const navEl = document.querySelector('body > .nav');
-const themeEl = document.querySelector('body > .theme-toggle');
+const getBodyThemeEl = () => document.querySelector('body > .theme-toggle');
 const rewindEl = document.getElementById('hz-rewind');
 let dockSpecs = null;
 let lastRevealT = -1;
@@ -74,7 +74,7 @@ function setHomeReveal(t) {
     controlsEl.style.opacity = String(cAlpha);
     controlsEl.style.pointerEvents = pe;
   }
-  [navEl, themeEl, rewindEl].forEach(el => {
+  [navEl, getBodyThemeEl(), rewindEl].forEach(el => {
     if (!el) return;
     el.style.opacity = String(clamped);
     el.style.pointerEvents = pe;
@@ -91,7 +91,7 @@ function clearHomeInline() {
     }
     dockSpecs = null;
   }
-  [pageEl, controlsEl, navEl, themeEl, rewindEl].forEach(el => {
+  [pageEl, controlsEl, navEl, document.querySelector('.theme-toggle'), rewindEl].forEach(el => {
     if (!el) return;
     el.style.opacity = '';
     el.style.transform = '';
@@ -164,7 +164,7 @@ function startEntrance(runway, stage, isRewind = false) {
     }
   }
   if (skipBtn) {
-    if (HORIZON_COPY.skipLabel) skipBtn.textContent = HORIZON_COPY.skipLabel;
+    skipBtn.textContent = HORIZON_COPY.skipLabel || 'Explore the Portfolio';
     skipBtn.style.opacity = isRewind ? '0' : '1';
     skipBtn.style.pointerEvents = isRewind ? 'none' : 'auto';
   }
@@ -176,12 +176,20 @@ function startEntrance(runway, stage, isRewind = false) {
 
   const AudioEngine = (() => {
     let ctx = null, sfxGain = null, subGain = null;
-    let lastTickMs = 0, isHardCut = false;
+    let lastTickMs = 0, isHardCut = false, stopped = false, waitingForGesture = false;
 
-    const track = new Audio(CORNFIELD_URL);
+    const existingAudio = document.getElementById('hz-audio');
+    const track = existingAudio || new Audio();
+    if (!existingAudio || track.getAttribute('src') !== CORNFIELD_URL) {
+      track.src = CORNFIELD_URL;
+    }
     track.loop = true;
     track.preload = 'auto';
+    track.muted = false;
     track.volume = 0.55;
+    if (isRewind) {
+      try { track.currentTime = 0; } catch {}
+    }
 
     function initSfx() {
       if (ctx) return;
@@ -220,18 +228,36 @@ function startEntrance(runway, stage, isRewind = false) {
       o.start(now); o.stop(now + 0.045);
     }
 
-    function unlock() {
+    function tryPlay({ fromGesture = false } = {}) {
+      if (stopped || isHardCut) return;
       initSfx();
       if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-      if (track.paused && !isHardCut) {
-        track.play().catch(() => {});
+      if (fromGesture) waitingForGesture = false;
+      if (!track.paused) {
+        waitingForGesture = false;
+        return;
+      }
+      const p = track.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { waitingForGesture = false; }).catch(err => {
+          if (err && err.name === 'NotAllowedError') waitingForGesture = true;
+        });
       }
     }
 
-    const UNLOCK_EVENTS = ['click', 'pointerdown', 'mousedown', 'touchstart', 'keydown'];
-    initSfx();
-    track.play().catch(() => {});
-    UNLOCK_EVENTS.forEach(ev => window.addEventListener(ev, unlock, { passive: true }));
+    const onUnlock = () => tryPlay({ fromGesture: true });
+    const onRetry = () => { if (!waitingForGesture) tryPlay(); };
+    const onVisible = () => { if (!document.hidden) onRetry(); };
+
+    const TRACK_READY_EVENTS = ['loadeddata', 'canplay', 'canplaythrough'];
+    const WINDOW_RETRY_EVENTS = ['focus', 'pageshow'];
+    const UNLOCK_EVENTS = ['click', 'pointerdown', 'pointerup', 'mousedown', 'touchstart', 'touchend', 'keydown', 'wheel', 'scroll'];
+
+    tryPlay();
+    TRACK_READY_EVENTS.forEach(ev => track.addEventListener(ev, onRetry));
+    WINDOW_RETRY_EVENTS.forEach(ev => window.addEventListener(ev, onRetry, { passive: true }));
+    document.addEventListener('visibilitychange', onVisible);
+    UNLOCK_EVENTS.forEach(ev => window.addEventListener(ev, onUnlock, { passive: true }));
 
     return {
       update(p, nowMs) {
@@ -249,7 +275,7 @@ function startEntrance(runway, stage, isRewind = false) {
         isHardCut = false;
         const approach = Math.min(1, p / 0.72);
         track.volume = Math.min(1, 0.48 + Math.pow(approach, 1.15) * 0.52);
-        if (track.paused) track.play().catch(() => {});
+        if (track.paused && !waitingForGesture) tryPlay();
 
         if (ctx && sfxGain) {
           const t = ctx.currentTime;
@@ -262,7 +288,7 @@ function startEntrance(runway, stage, isRewind = false) {
         }
       },
       playShatter() {
-        unlock();
+        tryPlay({ fromGesture: true });
         if (!ctx) return;
         const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
         o.type = 'sine';
@@ -274,10 +300,14 @@ function startEntrance(runway, stage, isRewind = false) {
         o.start(t); o.stop(t + 0.18);
       },
       stopAll() {
+        stopped = true;
         track.volume = 0;
         track.pause();
         if (ctx && sfxGain) sfxGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.05);
-        UNLOCK_EVENTS.forEach(ev => window.removeEventListener(ev, unlock));
+        TRACK_READY_EVENTS.forEach(ev => track.removeEventListener(ev, onRetry));
+        WINDOW_RETRY_EVENTS.forEach(ev => window.removeEventListener(ev, onRetry));
+        document.removeEventListener('visibilitychange', onVisible);
+        UNLOCK_EVENTS.forEach(ev => window.removeEventListener(ev, onUnlock));
       }
     };
   })();
@@ -534,17 +564,19 @@ function startEntrance(runway, stage, isRewind = false) {
     const nowMs = performance.now();
 
     if (fastForward) {
-      // Plunge fast through hurricanes (0..0.74), brief beat over Phase 2 black screen (0.74..0.82), then dock Home (0.82..1.0)
+      // Smooth gravity-weighted dive into Gargantua (0..0.74), crisp Phase 2 beat (0.74..0.85), smooth Home dock (0.85..1.0)
       if (smoothP < 0.74) {
-        targetP = Math.min(0.78, Math.max(targetP + dt * 0.92, smoothP + 0.14));
-        smoothP += (targetP - smoothP) * 0.16;
+        const diveFrac = Math.max(0, Math.min(1, smoothP / 0.74));
+        const diveRate = 0.21 + 0.28 * Math.pow(diveFrac, 1.35);
+        targetP = Math.min(0.76, Math.max(targetP, smoothP) + dt * diveRate);
+        smoothP += (targetP - smoothP) * (1 - Math.exp(-7.5 * dt));
       } else if (fastHoldElapsed < 0.95 && smoothP < 0.85) {
         fastHoldElapsed += dt;
         targetP = Math.min(0.82, Math.max(targetP, smoothP) + dt * 0.035);
-        smoothP += (targetP - smoothP) * 0.09;
+        smoothP += (targetP - smoothP) * (1 - Math.exp(-5.5 * dt));
       } else {
-        targetP = Math.min(1.0, Math.max(smoothP, targetP) + dt * 0.44);
-        smoothP += (targetP - smoothP) * 0.12;
+        targetP = Math.min(1.0, Math.max(smoothP, targetP) + dt * 0.34);
+        smoothP += (targetP - smoothP) * (1 - Math.exp(-7.0 * dt));
       }
     } else if (rewinding) {
       // Smooth continuous reverse: Portfolio glides down (1.0->0.86) -> text fades in (0.86->0.72) -> fly out through hurricanes (0.72->0.0)
@@ -620,7 +652,7 @@ function startEntrance(runway, stage, isRewind = false) {
     const sa = streakGeo.getAttribute('position');
     const streakFade = p < 0.62 ? 1.0 : Math.max(0, 1 - (p - 0.62) / 0.055);
     streakMat.opacity = (0.14 + Math.pow(app, 1.5) * 0.48) * streakFade;
-    const ws = (1.0 + Math.pow(app, 1.8) * 5.2) * (fastForward ? 2.1 : rewinding ? -1.8 : 1.0);
+    const ws = (1.0 + Math.pow(app, 1.8) * 5.2) * (fastForward ? 1.45 : rewinding ? -1.8 : 1.0);
     const sl = 0.8 + Math.pow(app, 1.5) * 3.8;
     for (let i = 0; i < STREAK_COUNT; i++) {
       const s = streakData[i];
@@ -637,7 +669,7 @@ function startEntrance(runway, stage, isRewind = false) {
     const w = window.innerWidth, h = window.innerHeight;
     const isMobile = w <= 640 || h > w * 1.15;
     const nf = p < 0.66 ? 1.0 : Math.max(0.0, 1.0 - (p - 0.66) / 0.06);
-    const dirFlow = rewinding ? -1.4 : (fastForward ? 2.2 : 1.0);
+    const dirFlow = rewinding ? -1.4 : (fastForward ? 1.45 : 1.0);
     const baseSpeed = 0.042 + Math.pow(app, 1.4) * 0.11;
     const progSpeed = baseSpeed * (VISIBLE_SPAN / 0.30) * dirFlow;
     const SCRAMBLE_CHARS = '!@#$%^&*0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -770,7 +802,7 @@ function startEntrance(runway, stage, isRewind = false) {
     const vortexScale = Math.min(w, h);
     const barReach = Math.max(w, h) * 0.72;
     const lightPower = (0.55 + Math.pow(app, 1.2) * 1.15) * bhFade;
-    const barDir = rewinding ? -1.4 : (fastForward ? 2.2 : 1.0);
+    const barDir = rewinding ? -1.4 : (fastForward ? 1.45 : 1.0);
 
     // 1) Crisp glowing Light Bars accelerating straight into Gargantua
     if (lightPower > 0.02) {

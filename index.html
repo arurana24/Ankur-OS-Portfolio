@@ -82,7 +82,7 @@
   <!-- Font: Inter (self-hosted in assets/fonts/) -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <link rel="stylesheet" href="home.css?v=30">
   <link rel="stylesheet" href="freeform.css?v=2">
   <link rel="stylesheet" href="memoji.css">
@@ -156,7 +156,7 @@
     <canvas class="hz-canvas" id="hz-canvas"></canvas>
     <div class="hz-debris" id="hz-debris"></div>
     <canvas class="hz-sparks" id="hz-sparks"></canvas>
-    <button class="hz-skip" id="hz-skip" type="button">Skip</button>
+    <button class="hz-skip" id="hz-skip" type="button">Explore the Portfolio</button>
     <div class="hz-cue" id="hz-cue">Scroll to enter &darr;</div>
     <div class="hz-msg" id="hz-msg">
       <span class="hz-msg-kicker">PEC Aerospace &rarr; Product</span>
@@ -165,7 +165,16 @@
         <span class="hz-msg-line2">New launchpad: <strong class="hz-msg-product">building products</strong>.</span>
       </div>
     </div>
+    <audio id="hz-audio" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/ee/23/3aee2300-f6f7-a006-e20f-28092e814cbe/mzaf_1624587954644600228.plus.aac.p.m4a" preload="auto" autoplay loop playsinline></audio>
   </div>
+  <script>
+    if (document.documentElement.classList.contains('hz-active')) {
+      try {
+        var ha = document.getElementById('hz-audio');
+        if (ha) { ha.volume = 0.55; var p = ha.play(); if (p && p.catch) p.catch(function () {}); }
+      } catch (e) {}
+    }
+  </script>
 
   <!-- Floating pill navigation -->
   <nav class="nav" aria-label="Main">
@@ -181,9 +190,10 @@
     <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
+  <script>if(matchMedia('(max-width:640px)').matches){var n=document.querySelector('.nav'),t=document.querySelector('.theme-toggle');if(n&&t)n.prepend(t);}</script>
 
-  <!-- Rewind to Horizon entrance (mirrors the top-left Day/Night circle) -->
-  <button class="hz-rewind" id="hz-rewind" type="button" aria-label="Replay Tour" title="Replay Tour">
+  <!-- Rewind to Gargantua entrance (mirrors the top-left Day/Night circle) -->
+  <button class="hz-rewind" id="hz-rewind" type="button" aria-label="Replay Gargantua" title="Replay Gargantua">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
       <path d="M3 3v5h5"/>
@@ -815,9 +825,9 @@ YouTube Music</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0 -2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2 -2v-7"/><path d="M18.5 2.5 20.5 4.5"/><path d="M16 2 22 8"/></svg>
         <span>Edit layout</span>
       </button>
-      <button class="ra-replay" type="button" data-replay-tour aria-label="Replay Tour">
+      <button class="ra-replay" type="button" data-replay-tour aria-label="Replay Gargantua">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        <span>Replay Tour</span>
+        <span>Replay Gargantua</span>
       </button>
     </div>
 
@@ -922,8 +932,8 @@ YouTube Music</span>
 
   <!-- Scripts -->
   <script type="module" src="utils.js"></script>
-  <script type="module" src="hydrate.js?v=1"></script>
-  <script type="module" src="theme.js"></script>
+  <script type="module" src="hydrate.js?v=2"></script>
+  <script type="module" src="theme.js?v=2"></script>
   <script type="module" src="memoji.js"></script>
   <script type="module" src="officehours.js?v=3"></script>
   <script type="module" src="switcher.js?v=3"></script>
@@ -937,7 +947,7 @@ YouTube Music</span>
   <script type="module" src="glass.js"></script>
   <script type="module" src="look.js"></script>
   <script type="module" src="sound.js?v=4"></script>
-  <script type="module" src="horizon-intro.js?v=28"></script>
+  <script type="module" src="horizon-intro.js?v=30"></script>
   <script type="module" src="contact.js"></script>
   <script type="module" src="books.js"></script>
   <script type="module" src="haptics.js"></script>

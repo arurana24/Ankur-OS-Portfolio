@@ -7,6 +7,7 @@ import { crossFade, readStorage, writeStorage } from './utils.js';
 const root = document.documentElement;
 const button = document.querySelector('.theme-toggle');
 const deviceDark = window.matchMedia('(prefers-color-scheme: dark)');
+const phoneQuery = window.matchMedia('(max-width: 640px)');
 
 const savedTheme = () => readStorage('theme');
 
@@ -18,7 +19,7 @@ function apply(theme, { animate = false } = {}) {
     root.dataset.theme = theme;
     button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   };
-  if (!animate) return change();
+  if (!animate || phoneQuery.matches) return change();
   fade?.skipTransition();   // clicked again mid-fade: finish that one straight away
   const thisFade = fade = crossFade(change);
   if (!thisFade) return;    // (no fade here: it has simply switched)
@@ -56,13 +57,15 @@ if (button) {
   // button moves inside the nav pill (styled by `.nav .theme-toggle` in styles.css),
   // and back out to its own corner if the window is widened.
   const nav = document.querySelector('.nav');
-  const phone = window.matchMedia('(max-width: 640px)');
   const place = () => {
-    if (phone.matches) nav.prepend(button);
-    else nav.after(button);
+    if (phoneQuery.matches) {
+      if (button.parentElement !== nav || nav.firstElementChild !== button) nav.prepend(button);
+    } else if (button.parentElement !== nav.parentElement || nav.nextElementSibling !== button) {
+      nav.after(button);
+    }
   };
   if (nav) {
     place();
-    phone.addEventListener('change', place);
+    phoneQuery.addEventListener('change', place);
   }
 }

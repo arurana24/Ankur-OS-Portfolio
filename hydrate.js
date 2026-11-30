@@ -44,11 +44,25 @@ function hydrateHome() {
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && meta?.description) metaDesc.setAttribute('content', meta.description);
 
+  const hzCopy = data.horizon?.copy || {};
+  setText(document.getElementById('hz-skip'), hzCopy.skipLabel);
+  setText(document.getElementById('hz-cue'), hzCopy.cue);
+
   const controls = data.site?.homeControls || {};
   const raEditSpan = document.querySelector('.ra-edit span');
   if (raEditSpan && controls.editLabel) raEditSpan.textContent = controls.editLabel;
-  const raReplaySpan = document.querySelector('.ra-replay span');
-  if (raReplaySpan && controls.replayLabel) raReplaySpan.textContent = controls.replayLabel;
+  const raReplayBtn = document.querySelector('.ra-replay');
+  const raReplaySpan = raReplayBtn?.querySelector('span');
+  const replayLabel = controls.replayLabel || hzCopy.replayLabel;
+  if (replayLabel) {
+    if (raReplaySpan) raReplaySpan.textContent = replayLabel;
+    if (raReplayBtn) raReplayBtn.setAttribute('aria-label', replayLabel);
+    const hzRewind = document.getElementById('hz-rewind');
+    if (hzRewind) {
+      hzRewind.setAttribute('aria-label', replayLabel);
+      hzRewind.setAttribute('title', replayLabel);
+    }
+  }
   const raReset = document.querySelector('.ra-reset');
   if (raReset && controls.resetLabel) raReset.textContent = controls.resetLabel;
   const raDone = document.querySelector('.ra-done');

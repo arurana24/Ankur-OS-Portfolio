@@ -16,10 +16,15 @@ export function writeStorage(key, value) {
    browser doesn't support it). The caller can await transition.finished. */
 export function crossFade(change) {
   if (!document.startViewTransition) return null;
-  const t = document.startViewTransition(change);
   document.documentElement.classList.add('is-fading');
-  t.finished.finally(() => document.documentElement.classList.remove('is-fading'));
-  return t;
+  try {
+    const t = document.startViewTransition(change);
+    t.finished.finally(() => document.documentElement.classList.remove('is-fading'));
+    return t;
+  } catch (err) {
+    document.documentElement.classList.remove('is-fading');
+    return null;
+  }
 }
 
 /* ---------- "Less motion" helper ---------- */

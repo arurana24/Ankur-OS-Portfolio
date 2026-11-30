@@ -11,7 +11,7 @@ function buildIndex() {
   (data.site?.navLinks || []).forEach(n => {
     list.push({ title: n.id === 'about' ? `About ${data.site?.shortName || 'Ankur'}` : n.label, url: n.href, section: n.label });
     if (n.id === 'home') {
-      list.push({ title: data.horizon?.copy?.replayLabel || 'Replay Tour', keywords: 'black hole gargantua intro horizon tour restart', action: 'replay-tour', section: 'Intro' });
+      list.push({ title: data.horizon?.copy?.replayLabel || 'Replay Gargantua', keywords: 'black hole gargantua intro horizon tour restart', action: 'replay-tour', section: 'Intro' });
     }
   });
 

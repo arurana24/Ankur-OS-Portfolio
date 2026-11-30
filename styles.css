@@ -410,30 +410,47 @@ a.tile:hover {
 }
 
 @media (max-width: 640px) {
+  @view-transition { navigation: none; }
+  html, body { overflow-x: clip; max-width: 100%; }
   .page { padding: 84px 12px 32px; }
 
   .nav {
-    top: 16px;
+    top: calc(max(10px, env(safe-area-inset-top)) + 4px);
     bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    padding: 3px;
+    gap: 1px;
     align-items: center;
-    max-width: calc(100% - 24px);
-    overflow-x: auto;
+    overflow: visible;
     scrollbar-width: none;
   }
   .nav::-webkit-scrollbar { display: none; }
+  .nav, .nav *, .nav *::before, .nav *::after { view-transition-name: none !important; }
   .nav-link {
     height: 34px;
-    padding: 0 10px;
+    padding: 0 9px;
     font-size: 12.5px;
     line-height: 1;
     white-space: nowrap;
+    flex-shrink: 0;
   }
+  .nav-link:active { transform: none; }
 
   .theme-toggle { top: 14px; left: 14px; width: 38px; height: 38px; }
+  body > .theme-toggle {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
   .nav .theme-toggle {
     position: static;
-    width: 34px;
-    height: 34px;
+    visibility: visible;
+    pointer-events: auto;
+    width: 32px;
+    height: 32px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -450,8 +467,8 @@ a.tile:hover {
   .nav-search {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     margin: 0;
     flex-shrink: 0;
@@ -646,13 +663,21 @@ a.tile:hover {
 }
 .ankur-notif-close:hover { background: var(--hover-ring); color: var(--text); }
 .ankur-notif-close svg { width: 12px; height: 12px; }
+@media (max-width: 360px) {
+  .nav { padding: 3px; gap: 0; max-width: calc(100vw - 12px); }
+  .nav-link { padding: 0 6.5px; font-size: 11.5px; height: 31px; }
+  .nav .theme-toggle, .nav-search { width: 29px; height: 29px; }
+}
+
 @media (max-width: 640px) {
   .ankur-notif {
-    top: auto;
-    bottom: 18px;
-    right: 50%;
-    transform: translate3d(50%, 16px, 0) scale(.96);
+    top: calc(max(12px, env(safe-area-inset-top)) + 56px);
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    max-width: calc(100vw - 24px);
+    transform: translate3d(-50%, -20px, 0) scale(.96);
   }
-  .ankur-notif.is-visible { transform: translate3d(50%, 0, 0) scale(1); }
-  .ankur-notif.is-leaving { transform: translate3d(50%, 16px, 0) scale(.97); }
+  .ankur-notif.is-visible { transform: translate3d(-50%, 0, 0) scale(1); }
+  .ankur-notif.is-leaving { transform: translate3d(-50%, -18px, 0) scale(.97); }
 }
