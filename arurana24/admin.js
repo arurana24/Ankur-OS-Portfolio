@@ -21,6 +21,18 @@ import {
 const GH_CFG_KEY = 'ankur_admin_gh_cfg_v1';
 const GH_PAT_KEY = 'ankur_admin_gh_pat_v1';
 
+// Default GitHub target — edit `repo` here (or in the login screen) to match your repository name
+const DEFAULT_GH_CONFIG = {
+  expectedLogin: 'arurana24',
+  owner: 'arurana24',
+  repo: '',
+  branch: 'main',
+  path: 'data.js',
+  commitMessage: 'chore: update portfolio content via /arurana24',
+  sha: '',
+  rememberMode: 'session'
+};
+
 let state = getPortfolioData();
 let activeTab = 'github';
 let selectedProjectIdx = 0;
@@ -64,20 +76,22 @@ function showToast(msg) {
   showToast._t = setTimeout(() => { toastEl.hidden = true; }, 2600);
 }
 
+function inferGitHubPagesRepo() {
+  const host = window.location.hostname || '';
+  if (!host.endsWith('.github.io')) return '';
+  const seg = window.location.pathname.split('/').filter(Boolean)[0] || '';
+  return seg && seg !== 'arurana24' ? seg : host;
+}
+
 function loadGhConfig() {
-  const defaults = {
-    expectedLogin: 'arurana24',
-    owner: 'arurana24',
-    repo: 'your-repo-name',
-    branch: 'main',
-    path: 'data.js',
-    commitMessage: 'chore: update portfolio content via /arurana24',
-    sha: '',
-    rememberMode: 'session'
-  };
+  const inferred = DEFAULT_GH_CONFIG.repo || inferGitHubPagesRepo();
+  const defaults = { ...DEFAULT_GH_CONFIG, repo: inferred };
   try {
     const raw = localStorage.getItem(GH_CFG_KEY);
-    return raw ? { ...defaults, ...JSON.parse(raw) } : defaults;
+    if (!raw) return defaults;
+    const saved = JSON.parse(raw);
+    if (saved.repo === 'sam-dickie-site') saved.repo = inferred;
+    return { ...defaults, ...saved };
   } catch {
     return defaults;
   }
@@ -340,12 +354,12 @@ function applyAuthView() {
 }
 
 function populateGateFields() {
-  if (gateUser) gateUser.value = ghCfg.expectedLogin || 'arurana24';
-  if (gateOwner) gateOwner.value = ghCfg.owner || 'arurana24';
-  if (gateRepo) gateRepo.value = ghCfg.repo || 'your-repo-name';
-  if (gateBranch) gateBranch.value = ghCfg.branch || 'main';
-  if (gatePath) gatePath.value = ghCfg.path || 'data.js';
-  if (gateRemember) gateRemember.value = ghCfg.rememberMode || 'session';
+  if (gateUser) gateUser.value = ghCfg.expectedLogin || DEFAULT_GH_CONFIG.expectedLogin;
+  if (gateOwner) gateOwner.value = ghCfg.owner || DEFAULT_GH_CONFIG.owner;
+  if (gateRepo) gateRepo.value = ghCfg.repo || DEFAULT_GH_CONFIG.repo;
+  if (gateBranch) gateBranch.value = ghCfg.branch || DEFAULT_GH_CONFIG.branch;
+  if (gatePath) gatePath.value = ghCfg.path || DEFAULT_GH_CONFIG.path;
+  if (gateRemember) gateRemember.value = ghCfg.rememberMode || DEFAULT_GH_CONFIG.rememberMode;
   if (gatePat) gatePat.value = getPat();
 }
 
@@ -543,7 +557,7 @@ function renderSiteTab() {
       </div>
       <div class="ad-grid-3">
         ${fieldText('Edit Layout Button', 'site.homeControls.editLabel')}
-        ${fieldText('Replay Tour Button', 'site.homeControls.replayLabel')}
+        ${fieldText('Replay Gargantua Button', 'site.homeControls.replayLabel')}
         ${fieldText('Reset Board Button', 'site.homeControls.resetLabel')}
       </div>
     </section>
@@ -650,8 +664,8 @@ function renderHorizonTab() {
         ${fieldText('Line 2 Bold Highlight', 'horizon.copy.line2Highlight')}
         ${fieldText('Line 2 Suffix', 'horizon.copy.line2Suffix')}
         ${fieldText('Bottom Scroll Cue', 'horizon.copy.cue')}
-        ${fieldText('Skip Label', 'horizon.copy.skipLabel')}
-        ${fieldText('Replay Label', 'horizon.copy.replayLabel')}
+        ${fieldText('Explore / Skip Label', 'horizon.copy.skipLabel')}
+        ${fieldText('Replay Gargantua Label', 'horizon.copy.replayLabel')}
         ${fieldText('Audio Stream URL', 'horizon.audioUrl')}
       </div>
     </section>
