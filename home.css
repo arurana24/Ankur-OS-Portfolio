@@ -1652,6 +1652,7 @@ a.tile--news:hover .nw-cover { transform: scale(1.03); }
   background: rgba(0, 0, 0, .8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
 }
 .pb-modal[hidden] { display: none; }
 
@@ -1664,6 +1665,7 @@ a.tile--news:hover .nw-cover { transform: scale(1.03); }
   box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
   display: flex;
   flex-direction: column;
+  cursor: default;
 }
 
 .pb-header {
@@ -1685,6 +1687,11 @@ a.tile--news:hover .nw-cover { transform: scale(1.03); }
   border: 0; background: transparent;
   border-radius: 50%; color: var(--text);
   cursor: pointer;
+}
+.pb-close svg {
+  width: 16px; height: 16px;
+  stroke: currentColor; stroke-width: 2.2;
+  stroke-linecap: round; fill: none;
 }
 .pb-close:hover { background: var(--hover-ring); }
 
@@ -1742,22 +1749,25 @@ a.tile--news:hover .nw-cover { transform: scale(1.03); }
 .pb-shutter {
   width: 72px; height: 72px;
   display: grid; place-items: center;
-  border: 4px solid #fff; background: transparent;
+  border: 4px solid var(--text); background: var(--bg);
   border-radius: 50%; cursor: pointer;
+  color: #ff3b30;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .14);
   transition: transform .1s, border-color .2s;
 }
+.pb-shutter:hover { transform: scale(1.04); }
 .pb-shutter:active { transform: scale(.9); }
-.pb-shutter svg { width: 48px; height: 48px; color: #fff; }
+.pb-shutter svg { width: 46px; height: 46px; color: #ff3b30; }
 .pb-flip {
   width: 44px; height: 44px;
   display: grid; place-items: center;
-  border: 0; background: rgba(255,255,255,.2);
-  border-radius: 50%; color: #fff; cursor: pointer;
+  border: 1px solid var(--outline); background: var(--bg);
+  border-radius: 50%; color: var(--text); cursor: pointer;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.pb-flip:hover { background: rgba(255,255,255,.3); }
-.pb-flip svg { width: 22px; height: 22px; }
+.pb-flip:hover { background: var(--hover-ring); }
+.pb-flip svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
 .pb-hint {
   padding: 8px 16px 16px;
   text-align: center;
@@ -1813,6 +1823,26 @@ a.tile--news:hover .nw-cover { transform: scale(1.03); }
   .tile--photobooth { padding: 14px; }
   .tile--photobooth .pb-app-icon { width: 56px; height: 56px; top: 50%; }
   .tile--photobooth .caption { font-size: 10px; padding: 4px 8px; bottom: 10px; max-width: calc(100% - 20px); }
+  .pb-modal { padding: 20px; }
+  .pb-window {
+    width: min(78vw, 320px);
+    max-height: 74dvh;
+    border-radius: 20px;
+  }
+  .pb-header { padding: 12px 14px; }
+  .pb-title { font-size: 15px; }
+  .pb-preview {
+    flex: 0 1 auto;
+    aspect-ratio: 4 / 3;
+    max-height: 42dvh;
+  }
+  .pb-effects { padding: 8px; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .pb-effect { padding: 6px 10px; font-size: 11px; flex: 0 0 auto; white-space: nowrap; }
+  .pb-controls { padding: 12px; gap: 18px; }
+  .pb-shutter { width: 58px; height: 58px; border-width: 3.5px; }
+  .pb-shutter svg { width: 32px; height: 32px; }
+  .pb-flip { width: 38px; height: 38px; }
+  .pb-hint { padding: 6px 12px 12px; font-size: 11.5px; }
   .tile--switcher { padding: 16px; gap: 0; }
   .tile--switcher .sw-cards {
     border-right: 1px solid var(--outline);

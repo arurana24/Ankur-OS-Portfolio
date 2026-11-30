@@ -79,6 +79,7 @@ html.hz-active body > .hz-rewind {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.01em;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform 0.2s ease, color 0.2s ease, opacity 0.25s ease;
 }

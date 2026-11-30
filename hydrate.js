@@ -27,9 +27,14 @@ function hydrateChrome(isHome) {
       if (links[i]) {
         links[i].textContent = item.label || links[i].textContent;
         links[i].setAttribute('href', item.href || '/');
+        links[i].removeAttribute('target');
+        links[i].removeAttribute('rel');
       }
     });
   }
+  document.querySelectorAll('a[href^="/"], a[href^="#"], a[href^="mailto:"]').forEach(a => {
+    a.removeAttribute('target');
+  });
   const slInput = document.querySelector('.spotlight .sl-input');
   if (slInput) {
     slInput.placeholder = (isHome ? data.site?.searchPlaceholderHome : data.site?.searchPlaceholderSub) || slInput.placeholder;
@@ -334,7 +339,9 @@ function hydrateHome() {
     if (actionsBox && Array.isArray(ct.actions)) {
       actionsBox.innerHTML = ct.actions.map(act => {
         const iconSvg = CONTACT_SVG[act.icon] || CONTACT_SVG.mail;
-        const target = act.external !== false ? ' target="_blank" rel="noopener"' : '';
+        const isMail = String(act.href || '').startsWith('mailto:');
+        const isExternal = act.external !== false && !isMail && /^https?:\/\//i.test(String(act.href || ''));
+        const target = isExternal ? ' target="_blank" rel="noopener"' : '';
         return `<a class="ct-action" href="${escapeHtml(act.href)}"${target}>${iconSvg}<span>${escapeHtml(act.label)}</span></a>`;
       }).join('');
     }

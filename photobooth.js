@@ -105,7 +105,7 @@ effects?.forEach(btn => {
 });
 
 modal?.addEventListener('click', e => {
-  if (e.target === modal) closeModal();
+  if (!e.target.closest('.pb-window')) closeModal();
 });
 
 document.addEventListener('keydown', e => {

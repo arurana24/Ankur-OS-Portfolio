@@ -185,16 +185,24 @@ document.addEventListener('click', e => {
   let hideTimer = null;
   let activeAction = null;
   let isShowing = false;
+  let suppressClickUntil = 0;
 
-  function dismiss() {
+  function dismiss(dir) {
     const el = document.getElementById('ankur-notif');
     if (!el || el.hidden) return;
     clearTimeout(hideTimer);
-    el.classList.remove('is-visible');
+    el.classList.remove('is-visible', 'is-dragging');
+    el.style.opacity = '';
+    if (dir === 'left' || dir === 'right') {
+      el.style.setProperty('--notif-swipe-x', dir === 'left' ? '-130%' : '130%');
+    } else {
+      el.style.setProperty('--notif-swipe-x', '0px');
+    }
     el.classList.add('is-leaving');
     setTimeout(() => {
       el.hidden = true;
       el.classList.remove('is-leaving');
+      el.style.setProperty('--notif-swipe-x', '0px');
       isShowing = false;
     }, 280);
   }
@@ -207,12 +215,81 @@ document.addEventListener('click', e => {
   function bindBanner(el) {
     if (el.dataset.bound === '1') return;
     el.dataset.bound = '1';
-    el.querySelector('.ankur-notif-close')?.addEventListener('click', dismiss);
+    el.querySelector('.ankur-notif-close')?.addEventListener('click', () => dismiss());
     el.addEventListener('mouseenter', () => clearTimeout(hideTimer));
     el.addEventListener('mouseleave', () => {
       if (isShowing && !el.hidden) scheduleHide();
     });
-    el.querySelector('.ankur-notif-body')?.addEventListener('click', () => {
+
+    // Swipe left or right on phone and tablet to dismiss
+    let activeId = null;
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let dx = 0;
+    let swiping = false;
+
+    el.addEventListener('pointerdown', e => {
+      if (e.button > 0 || e.target.closest?.('.ankur-notif-close')) return;
+      activeId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = performance.now();
+      dx = 0;
+      swiping = false;
+    });
+
+    el.addEventListener('pointermove', e => {
+      if (activeId === null || e.pointerId !== activeId) return;
+      const mx = e.clientX - startX;
+      const my = e.clientY - startY;
+      if (!swiping) {
+        if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my) * 1.1) {
+          swiping = true;
+          el.classList.add('is-dragging');
+          clearTimeout(hideTimer);
+          try { el.setPointerCapture(e.pointerId); } catch {}
+        } else if (Math.abs(my) > 12) {
+          activeId = null;
+          return;
+        } else {
+          return;
+        }
+      }
+      dx = mx;
+      el.style.setProperty('--notif-swipe-x', `${dx.toFixed(1)}px`);
+      el.style.opacity = String(Math.max(0.25, 1 - Math.abs(dx) / 220));
+    });
+
+    const endSwipe = e => {
+      if (activeId === null || e.pointerId !== activeId) return;
+      const wasSwiping = swiping;
+      const deltaX = dx;
+      const dt = Math.max(1, performance.now() - startTime);
+      activeId = null;
+      swiping = false;
+      el.classList.remove('is-dragging');
+      try { if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId); } catch {}
+      if (!wasSwiping) return;
+      suppressClickUntil = performance.now() + 300;
+      const velocity = Math.abs(deltaX) / dt;
+      if (Math.abs(deltaX) > 64 || (velocity > 0.35 && Math.abs(deltaX) > 24)) {
+        dismiss(deltaX < 0 ? 'left' : 'right');
+      } else {
+        el.style.setProperty('--notif-swipe-x', '0px');
+        el.style.opacity = '';
+        scheduleHide();
+      }
+    };
+
+    el.addEventListener('pointerup', endSwipe);
+    el.addEventListener('pointercancel', endSwipe);
+
+    el.querySelector('.ankur-notif-body')?.addEventListener('click', e => {
+      if (performance.now() < suppressClickUntil) {
+        e.preventDefault();
+        return;
+      }
       const fn = activeAction;
       dismiss();
       if (typeof fn === 'function') fn();
@@ -250,7 +327,9 @@ document.addEventListener('click', e => {
 
     isShowing = true;
     el.hidden = false;
-    el.classList.remove('is-leaving');
+    el.style.opacity = '';
+    el.style.setProperty('--notif-swipe-x', '0px');
+    el.classList.remove('is-leaving', 'is-dragging');
     requestAnimationFrame(() => el.classList.add('is-visible'));
     playNotifSound();
     scheduleHide();

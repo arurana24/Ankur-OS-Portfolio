@@ -103,6 +103,12 @@ if (runway && stage) {
   if (root.classList.contains('hz-active')) {
     startEntrance(runway, stage, false);
   } else {
+    try { sessionStorage.setItem('hz_done', '1'); } catch {}
+    const staleAudio = document.getElementById('hz-audio');
+    if (staleAudio) {
+      staleAudio.pause();
+      staleAudio.remove();
+    }
     runway.hidden = true;
     stage.hidden = true;
   }
@@ -110,7 +116,6 @@ if (runway && stage) {
   document.querySelectorAll('#hz-rewind, [data-replay-tour]').forEach(btn => {
     btn.addEventListener('click', () => {
       if (root.classList.contains('hz-active')) return;
-      try { sessionStorage.removeItem('hz_done'); } catch {}
       startEntrance(runway, stage, true);
     });
   });
@@ -249,7 +254,7 @@ function startEntrance(runway, stage, isRewind = false) {
     const onRetry = () => { if (!waitingForGesture) tryPlay(); };
     const onVisible = () => { if (!document.hidden) onRetry(); };
 
-    const TRACK_READY_EVENTS = ['loadeddata', 'canplay', 'canplaythrough'];
+    const TRACK_READY_EVENTS = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'];
     const WINDOW_RETRY_EVENTS = ['focus', 'pageshow'];
     const UNLOCK_EVENTS = ['click', 'pointerdown', 'pointerup', 'mousedown', 'touchstart', 'touchend', 'keydown', 'wheel', 'scroll'];
 
@@ -303,6 +308,7 @@ function startEntrance(runway, stage, isRewind = false) {
         stopped = true;
         track.volume = 0;
         track.pause();
+        if (existingAudio && track === existingAudio) track.remove();
         if (ctx && sfxGain) sfxGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.05);
         TRACK_READY_EVENTS.forEach(ev => track.removeEventListener(ev, onRetry));
         WINDOW_RETRY_EVENTS.forEach(ev => window.removeEventListener(ev, onRetry));
